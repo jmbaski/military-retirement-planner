@@ -5,7 +5,8 @@
 A free planner for service members heading toward Fleet Reserve, retirement or separation. It estimates your retired pay
 and VA compensation, tracks your VA claims, and lays out what to do and when.
 
-It runs in your browser from a folder on your computer. There's no account, no install and no tracking, and what you
+**[Open the planner in your browser](https://jmbaski.github.io/military-retirement-planner/app/)**, or download it and run
+it offline from a folder on your computer. There's no account, no install and no tracking, and what you
 enter stays on your device.
 
 > **Not an official product.** This is a personal project. It isn't affiliated with or endorsed by the Department of
@@ -13,6 +14,16 @@ enter stays on your device.
 > rely on with DFAS, the VA, the IRS or a qualified counselor.
 
 ## Get started
+
+### On a phone, or without downloading
+
+1. Open **https://jmbaski.github.io/military-retirement-planner/app/**. This version needs an internet connection to load.
+2. On an iPhone, add it to your Home Screen **before you enter anything** (**Share → Add to Home Screen**), then always
+   open it from that icon. Safari can erase a site's saved data if you don't visit it for a while.
+
+Each browser and device keeps its own plan. To move yours, download a backup on one and restore it on the other.
+
+### On a computer, offline
 
 1. On this page, select **Code → Download ZIP**.
 2. **Extract the ZIP** (on Windows, right-click it and choose **Extract All**). The app won't work from inside the ZIP.
