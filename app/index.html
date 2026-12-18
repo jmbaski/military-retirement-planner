@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Retirement Planner</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <!-- Tailwind CSS -->
+    
+
+    <!-- CSS and JS links -->
+    <link rel="stylesheet" href="assets/css/app.css">
+    
+  <link rel="stylesheet" href="assets/css/index.tailwind.css"><script src="assets/js/index.bundle.js" defer=""></script></head>
+  <body id="home-page" class="app-body page--home antialiased">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="min-h-screen lg:grid lg:grid-cols-[clamp(240px,16.25vw,300px)_minmax(0,1fr)]">
+
+      <!-- Navigation side bar -->
+      <aside id="sidebar" class="workspace-sidebar fixed inset-y-0 left-0 z-50 flex w-full -translate-x-full flex-col
+                          lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
+
+        <!-- Brand -->
+        <div class="workspace-sidebar-brand">
+          <a href="index.html" class="workspace-brand">
+            <img src="assets/img/logo-mark.png" alt="" class="workspace-brand-logo" width="44" height="44">
+            <span class="workspace-brand-name">Military Retirement</span>
+            <span class="workspace-brand-subtitle">Planner</span>
+          </a>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 overflow-y-auto px-4 py-8" aria-label="Main Navigation">
+          <p class="workspace-nav-heading">Workspace</p>
+          <div class="space-y-1">
+            <a href="index.html" class="workspace-nav-link" aria-current="page">Home</a>
+            <a href="timeline.html" class="workspace-nav-link">Timeline</a>
+            <!-- Shown once a ceremony date is saved (utils/shell.js, Ceremony link). -->
+            <a href="ceremony.html" class="workspace-nav-link workspace-nav-link--ceremony" data-nav="ceremony" hidden=""><span class="ceremony-link__pole" aria-hidden="true"></span><span class="ceremony-link__label">Ceremony<span class="ceremony-link__star" aria-hidden="true">★</span></span></a>
+            <a href="claims.html" class="workspace-nav-link">VA claims</a>
+            <a href="money.html" class="workspace-nav-link">Money</a>
+          </div>
+          <p class="workspace-nav-heading">Reference</p>
+          <div class="space-y-1">
+            <a href="resources.html" class="workspace-nav-link">Resources</a>
+            <a href="setup.html" class="workspace-nav-link">Plan Setup</a>
+            <a href="about.html" class="workspace-nav-link">About</a>
+          </div>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="workspace-sidebar-footer">
+          <p>Plan with confidence.</p>
+          <p class="mt-1 opacity-60">Military Retirement Planner</p>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="min-w-0">
+        <header class="workspace-header">
+          <div class="flex items-center gap-4">
+            <a href="index.html" class="workspace-header-brand">
+              <img src="assets/img/logo-mark.png" alt="" class="workspace-header-brand-logo" width="32" height="32">
+              <span class="workspace-header-brand-name">Military Retirement Planner</span>
+            </a>
+            <span class="workspace-header-label">Retirement planning workspace</span>
+          </div>
+        </header>
+
+        <main class="workspace-content workspace-main home-dashboard" id="main-content" tabindex="-1">
+
+          <!-- Page heading: who this plan is for, in one line -->
+          <section class="page-intro home-intro" aria-labelledby="home-title">
+            <h1 id="home-title" class="page-title page-title--serif">Your retirement plan</h1>
+            <p id="home-summary" class="page-intro-description">Loading your plan…</p>
+          </section>
+
+          <!-- ============================================================
+               1. HERO: countdown to the retirement date  |  next checklist steps
+               ============================================================ -->
+          <section data-skeleton="" aria-busy="true" id="home-hero" class="home-hero" aria-labelledby="home-countdown-title">
+            <div class="outlook-hero-background" aria-hidden="true"></div>
+
+            <!-- Countdown (3/4) -->
+            <div id="home-countdown" class="home-hero__countdown">
+              <h2 id="home-countdown-title" class="home-hero__title">
+                <span id="home-ets-label">Retirement date</span>
+                <span id="home-ets-date" class="home-hero__date">Not set</span>
+              </h2>
+
+              <div class="home-hero__body">
+                <div class="home-countdown">
+                  <p id="home-days" class="home-countdown__days">—</p>
+                  <p id="home-days-label" class="home-countdown__label">days to go</p>
+                  <p id="home-countdown-ymd" class="home-countdown__ymd tabular"></p>
+                </div>
+
+                <div class="home-hero__details">
+                  <div class="home-service">
+                    <div class="flex items-baseline justify-between gap-3">
+                      <p class="home-hero__label">Service</p>
+                      <p id="home-service-value" class="home-hero__muted tabular">—</p>
+                    </div>
+                    <div id="home-service-track" class="progress-track mt-2" role="progressbar" aria-label="Service completed" aria-valuemin="0" aria-valuemax="100" aria-valuetext="Service progress unavailable">
+                      <div id="home-service-bar" class="progress-fill"></div>
+                    </div>
+                    <p id="home-service-total" class="home-hero__muted mt-2"></p>
+                  </div>
+
+                  <div class="home-next">
+                    <p class="home-hero__label">Next milestone</p>
+                    <p id="home-next-title" class="home-next__title">—</p>
+                    <p id="home-next-when" class="home-hero__muted"></p>
+                  </div>
+                </div>
+              </div>
+
+              <a id="home-countdown-link" href="timeline.html" class="home-hero__link">Open timeline <span aria-hidden="true">→</span></a>
+            </div>
+
+            <!-- Checklist (1/4) -->
+            <div id="home-tasks" class="home-hero__checklist" role="region" aria-labelledby="home-tasks-title">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 id="home-tasks-title" class="home-hero__title">Next steps</h2>
+                <p id="home-tasks-count" class="home-hero__muted tabular"></p>
+              </div>
+
+              <div id="home-task-list" class="home-tasks"></div>
+
+              <a href="timeline.html#checklist" class="home-hero__link">See the full checklist <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               2. PLAN STATUS (1/4)  |  PROJECTED INCOME (3/4)
+               ============================================================ -->
+          <div class="home-grid">
+
+            <!-- Plan status -->
+            <section data-skeleton="" aria-busy="true" id="home-status" class="app-card app-card--grouped home-card" aria-labelledby="home-status-title">
+              <div class="app-card-header">
+                <h2 id="home-status-title" class="section-title section-title--serif">Plan status</h2>
+                <p class="section-description">What's set up, and what's still missing.</p>
+              </div>
+
+              <ul class="home-status">
+                <li class="home-status__row">
+                  <span class="home-status__label">Plan setup</span>
+                  <span id="home-setup-value" class="home-status__value">—</span>
+                  <a id="home-setup-action" class="btn-text" href="setup.html?tab=service">Open</a>
+                </li>
+                <li class="home-status__row">
+                  <span class="home-status__label">36-month pay average</span>
+                  <span id="home-high3-value" class="home-status__value">—</span>
+                  <a id="home-high3-action" class="btn-text" href="setup.html?tab=service&amp;field=high3Average">Add</a>
+                </li>
+                <li class="home-status__row">
+                  <span class="home-status__label">VA conditions</span>
+                  <span id="home-va-value" class="home-status__value">—</span>
+                  <a id="home-va-action" class="btn-text" href="claims.html">Add</a>
+                </li>
+                <li class="home-status__row">
+                  <span class="home-status__label">Checklist progress</span>
+                  <span id="home-checklist-value" class="home-status__value">—</span>
+                  <a class="btn-text" href="timeline.html#checklist">Open</a>
+                </li>
+              </ul>
+
+              <p id="home-setup-missing" class="home-status__missing" data-reveal="" hidden=""></p>
+            </section>
+
+            <!-- Projected income -->
+            <section data-skeleton="" aria-busy="true" id="home-income" class="app-card app-card--grouped home-card home-income" aria-labelledby="home-income-title">
+              <div class="app-card-header">
+                <h2 id="home-income-title" class="section-title section-title--serif">Projected financial snapshot</h2>
+                <p class="section-description">Monthly household income after you retire, before tax.</p>
+              </div>
+
+              <div class="home-income__head">
+                <!-- Shown when the projection can be calculated -->
+                <div id="home-income-figures" class="home-income__figures" data-reveal="" hidden="">
+                  <p id="home-income-total" class="home-income__total tabular">—</p>
+                  <p id="home-income-compare" class="home-income__compare" aria-live="polite">Comparing with today's pay…</p>
+                </div>
+
+                <ul id="home-income-legend" class="home-income__legend" aria-hidden="true" hidden="">
+                  <li data-source="retirement">Retired pay<span class="income-composition--retirement"></span></li>
+                  <li data-source="va">VA compensation<span class="income-composition--va"></span></li>
+                  <li data-source="member">Civilian job<span class="income-composition--civilian"></span></li>
+                  <li data-source="spouse">Spouse<span class="income-composition--spouse"></span></li>
+                </ul>
+              </div>
+
+              <div id="home-income-ready" class="home-income__ready" data-reveal="" hidden="">
+                <div id="home-income-bar" class="income-composition" role="img" aria-label="Projected household income composition">
+                  <div class="income-composition__segment income-composition--retirement" data-source="retirement"></div>
+                  <div class="income-composition__segment income-composition--va" data-source="va"></div>
+                  <div class="income-composition__segment income-composition--civilian" data-source="member"></div>
+                  <div class="income-composition__segment income-composition--spouse" data-source="spouse"></div>
+                </div>
+              </div>
+
+              <!-- Shown when it can't: says why, with the button that fixes it -->
+              <div id="home-income-missing" class="home-income__missing" data-reveal="" hidden="">
+                <p id="home-income-reason" class="home-income__reason"></p>
+                <a id="home-income-action" class="btn btn-primary home-income__action" href="setup.html">Open Plan Setup</a>
+              </div>
+
+              <a href="money.html" class="btn-text home-card__link">See all of Money</a>
+            </section>
+          </div>
+
+          <footer class="app-card-footer mt-16 text-p1 leading-6 text-muted">
+            Military Retirement Planner is an independent planning tool. Estimates are informational and are not
+            official DoD, DFAS or VA determinations.
+          </footer>
+        </main>
+      </div>
+    </div>
+    
+    
+  
+
+</body></html>

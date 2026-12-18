@@ -1,0 +1,93 @@
+{
+    "application": "Military Retirement Planner",
+    "target": "mpa",
+    "generatedAt": "2026-12-18T20:35:09.512Z",
+    "durationSeconds": 1.69,
+    "configuration": {
+        "format": "iife",
+        "target": [
+            "es2022"
+        ],
+        "minified": false,
+        "sourcemap": true
+    },
+    "pages": [
+        {
+            "page": "landing.html",
+            "bundle": "assets/js/landing.bundle.js",
+            "bytes": 347861,
+            "modules": 15,
+            "removedModuleScripts": 1,
+            "warnings": 0
+        },
+        {
+            "page": "index.html",
+            "bundle": "assets/js/index.bundle.js",
+            "bytes": 4145007,
+            "modules": 29,
+            "removedModuleScripts": 2,
+            "warnings": 0
+        },
+        {
+            "page": "timeline.html",
+            "bundle": "assets/js/timeline.bundle.js",
+            "bytes": 431363,
+            "modules": 17,
+            "removedModuleScripts": 2,
+            "warnings": 0
+        },
+        {
+            "page": "ceremony.html",
+            "bundle": "assets/js/ceremony.bundle.js",
+            "bytes": 497247,
+            "modules": 17,
+            "removedModuleScripts": 2,
+            "warnings": 0
+        },
+        {
+            "page": "claims.html",
+            "bundle": "assets/js/claims.bundle.js",
+            "bytes": 2910028,
+            "modules": 21,
+            "removedModuleScripts": 2,
+            "warnings": 0
+        },
+        {
+            "page": "money.html",
+            "bundle": "assets/js/money.bundle.js",
+            "bytes": 4188041,
+            "modules": 28,
+            "removedModuleScripts": 2,
+            "warnings": 0
+        },
+        {
+            "page": "resources.html",
+            "bundle": "assets/js/resources.bundle.js",
+            "bytes": 435577,
+            "modules": 17,
+            "removedModuleScripts": 2,
+            "warnings": 0
+        },
+        {
+            "page": "setup.html",
+            "bundle": "assets/js/setup.bundle.js",
+            "bytes": 4075654,
+            "modules": 24,
+            "removedModuleScripts": 2,
+            "warnings": 0
+        },
+        {
+            "page": "about.html",
+            "bundle": "assets/js/about.bundle.js",
+            "bytes": 446536,
+            "modules": 22,
+            "removedModuleScripts": 2,
+            "warnings": 0
+        }
+    ],
+    "distribution": {
+        "files": 54,
+        "bytes": 26766984,
+        "size": "25.53 MB"
+    }
+}

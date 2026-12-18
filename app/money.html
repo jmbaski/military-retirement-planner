@@ -1,0 +1,837 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money | Retirement Planner</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <!-- Tailwind CSS -->
+    
+
+    <!-- CSS and JS links -->
+    <link rel="stylesheet" href="assets/css/app.css">
+    
+  <link rel="stylesheet" href="assets/css/money.tailwind.css"><script src="assets/js/money.bundle.js" defer=""></script></head>
+  <body id="money-page" class="app-body page--money antialiased">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="min-h-screen lg:grid lg:grid-cols-[clamp(240px,16.25vw,300px)_minmax(0,1fr)]">
+
+      <!-- Navigation side bar -->
+      <aside id="sidebar" class="workspace-sidebar fixed inset-y-0 left-0 z-50 flex w-full -translate-x-full flex-col
+                          lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
+
+        <!-- Brand -->
+        <div class="workspace-sidebar-brand">
+          <a href="index.html" class="workspace-brand">
+            <img src="assets/img/logo-mark.png" alt="" class="workspace-brand-logo" width="44" height="44">
+            <span class="workspace-brand-name">Military Retirement</span>
+            <span class="workspace-brand-subtitle">Planner</span>
+          </a>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 overflow-y-auto px-4 py-8" aria-label="Main Navigation">
+          <p class="workspace-nav-heading">Workspace</p>
+          <div class="space-y-1">
+            <a href="index.html" class="workspace-nav-link">Home</a>
+            <a href="timeline.html" class="workspace-nav-link">Timeline</a>
+            <!-- Shown once a ceremony date is saved (utils/shell.js, Ceremony link). -->
+            <a href="ceremony.html" class="workspace-nav-link workspace-nav-link--ceremony" data-nav="ceremony" hidden=""><span class="ceremony-link__pole" aria-hidden="true"></span><span class="ceremony-link__label">Ceremony<span class="ceremony-link__star" aria-hidden="true">★</span></span></a>
+            <a href="claims.html" class="workspace-nav-link">VA claims</a>
+            <a href="money.html" class="workspace-nav-link" aria-current="page">Money</a>
+          </div>
+          <p class="workspace-nav-heading">Reference</p>
+          <div class="space-y-1">
+            <a href="resources.html" class="workspace-nav-link">Resources</a>
+            <a href="setup.html" class="workspace-nav-link">Plan Setup</a>
+            <a href="about.html" class="workspace-nav-link">About</a>
+          </div>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="workspace-sidebar-footer">
+          <p>Plan with confidence.</p>
+          <p class="mt-1 opacity-60">Military Retirement Planner</p>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="min-w-0">
+        <header class="workspace-header">
+          <div class="flex items-center gap-4">
+            <a href="index.html" class="workspace-header-brand">
+              <img src="assets/img/logo-mark.png" alt="" class="workspace-header-brand-logo" width="32" height="32">
+              <span class="workspace-header-brand-name">Military Retirement Planner</span>
+            </a>
+            <span class="workspace-header-label">Retirement planning workspace</span>
+          </div>
+        </header>
+
+        <main class="workspace-content workspace-main money" id="main-content" tabindex="-1">
+
+          <section class="page-intro money-intro" aria-labelledby="money-title">
+            <h1 id="money-title" class="page-title page-title--serif">Your money after service</h1>
+            <p class="page-intro-description">Projected income, retired pay, taxes and deductions, and how it all compares to today's pay.</p>
+          </section>
+
+          <!-- Same tab bar as Plan Setup and About -->
+          <div class="plan-tabs money-tabs" role="tablist" aria-label="Money sections">
+            <button type="button" class="plan-tab" role="tab" id="money-tab-overview" aria-controls="money-overview" aria-selected="true" data-hash="overview">Overview</button>
+            <button type="button" class="plan-tab" role="tab" id="money-tab-retirement" aria-controls="money-retirement" aria-selected="false" tabindex="-1" data-hash="retirement-pay">Retirement pay</button>
+            <button type="button" class="plan-tab" role="tab" id="money-tab-taxes" aria-controls="money-taxes" aria-selected="false" tabindex="-1" data-hash="taxes">Taxes and deductions</button>
+            <button type="button" class="plan-tab" role="tab" id="money-tab-compare" aria-controls="money-compare" aria-selected="false" tabindex="-1" data-hash="compare">Compare to today</button>
+          </div>
+
+          <div class="slide-panels">
+          <section id="money-overview" class="money-panel" role="tabpanel" aria-labelledby="money-tab-overview" tabindex="0">
+            <section data-skeleton="" aria-busy="true" id="outlook" class="money-hero" aria-labelledby="outlook-income-title">
+              <div class="outlook-hero-background" aria-hidden="true"></div>
+
+              <div class="money-hero__head">
+                <h2 id="outlook-income-title" class="money-hero__title">Gross Total Monthly Income</h2>
+                <div class="income-toggle" role="group" aria-label="Income display mode" data-mode="gross">
+                  <span class="income-toggle__indicator" aria-hidden="true"></span>
+                  <button type="button" class="income-toggle__option is-active" data-income-mode="gross" aria-pressed="true">Gross</button>
+                  <button type="button" class="income-toggle__option" data-income-mode="net" aria-pressed="false">Take-home</button>
+                </div>
+              </div>
+
+              <div class="money-hero__figures">
+                <p id="outlook-total-monthly" class="outlook-hero-total tabular-nums">—</p>
+                <p id="outlook-total-annual" class="money-hero__compare">Calculating projected annual income…</p>
+              </div>
+
+              <div class="money-hero__sources">
+                <div>
+                  <p id="outlook-retirement-label" class="metric-label">Gross Retirement Pay</p>
+                  <p id="outlook-retirement" class="metric-value">—</p>
+                </div>
+                <div>
+                  <p id="outlook-va-label" class="metric-label">Gross VA Compensation</p>
+                  <p id="outlook-va" class="metric-value">—</p>
+                </div>
+                <div>
+                  <p id="outlook-member-label" class="metric-label">Gross Civilian Income</p>
+                  <p id="outlook-member" class="metric-value">—</p>
+                </div>
+                <div>
+                  <p id="outlook-spouse-label" class="metric-label">Gross Spouse Income</p>
+                  <p id="outlook-spouse" class="metric-value">—</p>
+                </div>
+              </div>
+            </section>
+
+            <section data-skeleton="" aria-busy="true" class="app-card app-card--grouped" aria-labelledby="money-composition-title">
+              <div class="app-card-header">
+                <h2 id="money-composition-title" class="section-title section-title--serif">Where it comes from</h2>
+                <p class="section-description">Share of projected gross household income, by source.</p>
+              </div>
+              <div class="app-card-row p-6">
+                <div id="income-composition_" class="income-composition" role="img" aria-label="Projected gross household income composition unavailable">
+                  <div id="composition-retirement_" class="income-composition__segment income-composition--retirement"></div>
+                  <div id="composition-va_" class="income-composition__segment income-composition--va"></div>
+                  <div id="composition-civilian_" class="income-composition__segment income-composition--civilian"></div>
+                  <div id="composition-spouse_" class="income-composition__segment income-composition--spouse"></div>
+                </div>
+                <div class="money-legend">
+                  <span class="income-composition__legend"><span class="income-composition__swatch income-composition--retirement" aria-hidden="true"></span>Military retirement <span id="composition-retirement-percent_" class="tabular-nums">—</span></span>
+                  <span class="income-composition__legend"><span class="income-composition__swatch income-composition--va" aria-hidden="true"></span>VA compensation <span id="composition-va-percent_" class="tabular-nums">—</span></span>
+                  <span class="income-composition__legend"><span class="income-composition__swatch income-composition--civilian" aria-hidden="true"></span>Civilian employment <span id="composition-civilian-percent_" class="tabular-nums">—</span></span>
+                  <span class="income-composition__legend"><span class="income-composition__swatch income-composition--spouse" aria-hidden="true"></span>Spouse employment <span id="composition-spouse-percent_" class="tabular-nums">—</span></span>
+                </div>
+              </div>
+            </section>
+
+            <section data-skeleton="" aria-busy="true" id="outlook-spouse-scenario" aria-label="Spouse employment comparison" data-reveal="" class="hidden app-card app-card--grouped">
+                <div class="app-card-header">
+                  <h2 class="section-title section-title--serif">Spouse Employment Comparison</h2>
+                  <p id="outlook-threshold-message" class="section-description" aria-live="polite"></p>
+                </div>
+                <div class="app-card-row app-card-row--divided" style="--cols: 2">
+                  <article class="app-card-metric p-6">
+                    <p class="metric-label">Both Working</p>
+                    <p id="outlook-both-working" class="metric-value metric-value--serif mt-3">—</p>
+                    <p class="metric-description mt-2">Gross annual household income</p>
+                  </article>
+
+                  <article class="app-card-metric p-6">
+                    <p class="metric-label">Spouse at Home</p>
+                    <p id="outlook-spouse-home" class="metric-value metric-value--serif mt-3">—</p>
+                    <p class="metric-description mt-2">Gross annual household income</p>
+                  </article>
+                </div>
+                <p class="section-description">
+                  Projected gross household income includes payable military
+                  retired pay after applicable VA waiver and CRDP calculations,
+                  VA disability compensation, and civilian employment.
+                  Taxes, benefit premiums, and other deductions are not yet
+                  applied to the gross income estimate.
+                </p>
+              </section>
+
+            <section data-skeleton="" aria-busy="true" id="concurrent-receipt" class="app-card app-card--grouped">
+              <div class="app-card-header">
+                <h2 class="section-title section-title--serif">Combined Retirement and Disability Pay (CRDP)</h2>
+                <p class="section-description">
+                  Estimated military retired pay and VA disability
+                  compensation after applying applicable VA waiver
+                  and CRDP rules.
+                </p>
+              </div>
+
+              <!-- Summary -->
+              <div class="app-card-row app-card-row--divided" style="--cols: 3">
+                <article class="app-card-metric p-6">
+                  <p class="metric-label">Combined Monthly Income</p>
+                  <p id="crdp-monthly" class="metric-value metric-value--serif mt-3">—</p>
+                  <p class="metric-description mt-2">Before taxes and other deductions</p>
+                </article>
+
+                <article class="app-card-metric p-6">
+                  <p class="metric-label">Combined Annual Income</p>
+                  <p id="crdp-annual" class="metric-value metric-value--serif mt-3">—</p>
+                  <p class="metric-description mt-2">Monthly estimate × 12</p>
+                </article>
+
+                <article class="app-card-metric p-6">
+                  <p class="metric-label">CRDP Eligibility</p>
+                  <p id="crdp-status" class="metric-value metric-value--compact mt-3">—</p>
+                  <p class="metric-description mt-2">Regular active-duty retirement only</p>
+                </article>
+              </div>
+
+              <!-- Income Breakdown -->
+
+              <article class="app-card-row app-card-row--rule p-6 md:p-8">
+                <h3 class="card-title card-title--serif">Monthly Income Breakdown</h3>
+                <p class="metric-description mt-2">
+                  How the VA waiver and CRDP affect projected
+                  retirement income.
+                </p>
+
+                <dl class="mt-8 space-y-5">
+                  <div class="detail-row">
+                    <dt class="detail-label">Gross military retired pay</dt>
+                    <dd id="crdp-gross" class="detail-value">—</dd>
+                  </div>
+
+                  <div class="detail-row">
+                    <dt class="detail-label">Standard VA waiver before CRDP</dt>
+                    <dd id="crdp-standard-waiver" class="detail-value">—</dd>
+                  </div>
+
+                  <div class="detail-row">
+                    <dt class="detail-label">Retired pay preserved through CRDP</dt>
+                    <dd id="crdp-restored" class="detail-value">—</dd>
+                  </div>
+
+                  <div class="detail-row">
+                    <dt class="detail-label">Actual VA waiver after CRDP</dt>
+                    <dd id="crdp-waiver" class="detail-value">—</dd>
+                  </div>
+
+                  <div class="detail-row detail-row--subtotal">
+                    <dt class="detail-label">Payable military retired pay</dt>
+                    <dd id="crdp-retired-pay" class="detail-value">—</dd>
+                  </div>
+
+                  <div class="detail-row">
+                    <dt class="detail-label">VA disability compensation</dt>
+                    <dd id="crdp-va" class="detail-value">—</dd>
+                  </div>
+
+                  <div class="detail-row detail-row--total">
+                    <dt class="detail-label">Combined monthly income</dt>
+                    <dd id="crdp-monthly-breakdown" class="detail-value detail-value--serif">—</dd>
+                  </div>
+                </dl>
+              </article>
+
+              <!-- Planning Notice -->
+              <div class="alert alert-warning p-6">
+                <p class="alert-title">Concurrent Receipt Planning Notice</p>
+                <p id="crdp-notice" role="status" class="alert-message mt-2">
+                  Calculating concurrent receipt...
+                </p>
+
+                <p class="alert-message mt-3">
+                  CRDP eligibility is projected using regular active-duty
+                  retirement and anticipated VA ratings. This estimate
+                  excludes CRSC, Chapter 61 disability retirement,
+                  Reserve retirement, Survivor Benefit Plan premiums,
+                  taxes, and other deductions.
+                </p>
+
+                <a href="https://www.dfas.mil/RetiredMilitary/disability/crdp/" target="_blank" rel="noopener noreferrer" class="btn-text mt-4">
+                  Review official DFAS CRDP guidance
+                </a>
+              </div>
+            </section>
+          </section>
+
+          <section id="money-retirement" class="money-panel" role="tabpanel" aria-labelledby="money-tab-retirement" tabindex="0" hidden="">
+            <section data-skeleton="" aria-busy="true" class="app-card app-card--grouped app-card--summary" aria-label="Summary">
+              <div class="app-card-header">
+                <h2 class="section-title section-title--serif">Post-Service Pay Summary</h2>
+                <p class="section-description">Before the VA waiver, taxes and deductions.</p>
+              </div>
+
+              <div class="app-card-row app-card-row--divided" style="--cols: 4">
+                <article class="app-card-metric p-6">
+                  <p class="metric-label">Gross Monthly Retired Pay</p>
+                  <p id="calc-monthly" class="metric-value metric-value--serif mt-3" aria-live="polite">—</p>
+                </article>
+
+                <article class="app-card-metric p-6">
+                  <p class="metric-label">Gross Annual Retired Pay</p>
+                  <p id="calc-annual" class="metric-value metric-value--serif mt-3">—</p>
+                </article>
+
+                <article class="app-card-metric p-6">
+                  <p class="metric-label">Retirement Multiplier</p>
+                  <p id="calc-multiplier" class="metric-value metric-value--serif mt-3">—</p>
+                </article>
+
+                <article class="app-card-metric p-6">
+                  <p class="metric-label">Creditable Service</p>
+                  <p id="calc-service" class="metric-value metric-value--serif metric-value--compact mt-3">—</p>
+                </article>
+              </div>
+            </section>
+
+            <section data-skeleton="" aria-busy="true" id="pay-details" class="app-card app-card--grouped" aria-label="Retired Pay Details">
+              <div class="app-card-header">
+                <h2 class="section-title section-title--serif">Retired Pay Details</h2>
+                <p class="section-description">How the estimate is worked out, and the dates it uses.</p>
+              </div>
+
+              <div class="app-card-row app-card-row--divided" style="--cols: 2">
+                <article class="p-6 md:p-8">
+                  <h3 class="card-title card-title--serif">Pay Composition</h3>
+                  <dl class="mt-7 space-y-5">
+                    <div class="detail-row">
+                      <dt class="detail-label">Retirement system</dt>
+                      <dd id="calc-system" class="detail-value">—</dd>
+                    </div>
+
+                    <div class="detail-row">
+                      <dt class="detail-label">36-month pay average</dt>
+                      <dd id="calc-base" class="detail-value">—</dd>
+                    </div>
+
+                    <div class="detail-row">
+                      <dt class="detail-label">Multiplier accrual rate</dt>
+                      <dd id="calc-rate" class="detail-value">—</dd>
+                    </div>
+
+                    <div class="detail-row">
+                      <dt class="detail-label">Service calculation</dt>
+                      <dd id="calc-source" class="detail-value">—</dd>
+                    </div>
+                  </dl>
+
+                  <div class="mt-6 p-5">
+                    <p class="text-p1 font-semibold uppercase tracking-wider">Estimated formula</p>
+                    <p id="calc-formula" class="mt-3 text-p2 font-semibold leading-7">—</p>
+                  </div>
+                </article>
+
+                <article class="p-6 md:p-8">
+                  <h3 class="card-title card-title--serif">Service Information</h3>
+                  <dl class="mt-7 space-y-5">
+                    <div class="detail-row">
+                      <dt class="detail-label">Active Duty Start Date</dt>
+                      <dd id="calc-adsd" class="detail-value">—</dd>
+                    </div>
+
+                    <div class="detail-row">
+                      <dt class="detail-label">Retirement Date (ETS)</dt>
+                      <dd id="calc-ets" class="detail-value">—</dd>
+                    </div>
+                  </dl>
+                  <a href="setup.html?tab=service&amp;field=high3Average" class="btn btn-primary mt-8">Edit in Plan Setup</a>
+                </article>
+              </div>
+
+              <div class="app-card-row">
+                <p id="calc-notice" data-reveal="" role="status" class="alert alert-info alert-message mt-5 p-4"></p>
+              </div>
+            </section>
+
+            <section data-skeleton="" aria-busy="true" class="money-callout" aria-labelledby="money-va-title">
+              <div>
+                <h2 id="money-va-title" class="money-callout__title">VA disability compensation</h2>
+                <p class="money-callout__text">Your conditions, combined rating and monthly VA payment are on VA claims.
+                  How VA pay and retired pay combine (CRDP) is on Overview.</p>
+              </div>
+              <a href="claims.html" class="btn btn-secondary">Open VA claims</a>
+            </section>
+          </section>
+
+          <section id="money-taxes" class="money-panel" role="tabpanel" aria-labelledby="money-tab-taxes" tabindex="0" hidden="">
+            <section data-skeleton="" aria-busy="true" id="projection">
+
+              <div id="net-projection-card" class="app-card app-card--grouped">
+
+                <div class="app-card-header">
+                  <h2 class="section-title section-title--serif">
+                    What You Actually Take Home
+                  </h2>
+
+                  <p class="section-description">
+                    Your estimated household income after federal and state
+                    taxes, payroll taxes, and recurring deductions.
+                  </p>
+                </div>
+
+                <div class="app-card-row">
+                  <article class="app-card-metric p-6">
+                    <p class="metric-label">Estimated Monthly Take Home</p>
+                    <p id="net-monthly" class="metric-value metric-value--serif mt-3">—</p>
+                    <p id="net-status" role="status" aria-live="polite" class="metric-description mt-3 max-w-xl">
+                      Calculating net income...
+                    </p>
+                  </article>
+
+                </div>
+
+                <div class="app-card-row app-card-row--rule app-card-row--divided" style="--cols: 4">
+
+                  <article class="app-card-metric p-6">
+                    <p class="metric-label">Annual Take Home</p>
+                    <p id="net-annual" class="metric-value metric-value--serif metric-value--compact mt-3">—</p>
+                  </article>
+
+                  <article class="app-card-metric p-6">
+                    <p class="metric-label">Twice-Monthly Equivalent</p>
+                    <p id="net-twice-monthly" class="metric-value metric-value--serif metric-value--compact mt-3">—</p>
+                  </article>
+
+                  <article class="app-card-metric p-6">
+                    <p class="metric-label">Effective Deduction Rate</p>
+                    <p id="net-deduction-rate" class="metric-value metric-value--serif metric-value--compact mt-3">—%</p>
+                  </article>
+
+                  <article class="app-card-metric p-6">
+                    <p class="metric-label">Tax-Free Income Portion</p>
+                    <p id="net-tax-free" class="metric-value metric-value--serif metric-value--compact mt-3">—</p>
+                  </article>
+
+                </div>
+              </div>
+            </section>
+
+            <section data-skeleton="" aria-busy="true" id="taxes" class="app-card app-card--grouped">
+              <div class="app-card-header">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <h2 class="section-title section-title--serif">Estimated Tax Liability</h2>
+                  <span class="status-badge status--neutral">Monthly</span>
+                </div>
+                <p class="section-description">Projected monthly household taxes.</p>
+              </div>
+
+              <div class="app-card-row">
+                <article class="app-card-metric p-6">
+                  <p class="metric-label">Total Estimated Monthly Taxes</p>
+                  <p id="tax-total-monthly" class="metric-value metric-value--serif mt-3">—</p>
+                </article>
+              </div>
+
+              <div class="app-card-row app-card-row--rule app-card-row--divided" style="--cols: 4">
+                <article class="app-card-metric p-6">
+                  <p class="metric-label">Federal Income Tax</p>
+                  <p id="tax-federal-monthly" class="metric-value metric-value--serif metric-value--compact mt-3">—</p>
+                </article>
+
+                <article class="app-card-metric p-6">
+                  <p class="metric-label">Social Security</p>
+                  <p id="tax-social-security-monthly" class="metric-value metric-value--serif metric-value--compact mt-3">—</p>
+                </article>
+
+                <article class="app-card-metric p-6">
+                  <p class="metric-label">Medicare</p>
+                  <p id="tax-medicare-monthly" class="metric-value metric-value--serif metric-value--compact mt-3">—</p>
+                </article>
+
+                <article class="app-card-metric p-6">
+                  <p class="metric-label">State Income Tax</p>
+                  <p id="tax-state-monthly" class="metric-value metric-value--serif metric-value--compact mt-3">—</p>
+                </article>
+              </div>
+
+              <details id="tax-classification" class="money-disclosure">
+                <summary class="money-disclosure__summary">How each kind of income is taxed</summary>
+                <div class="money-disclosure__body">
+                  <p>VA disability compensation is generally exempt from federal income tax. Military retired pay is
+                    generally subject to federal income tax but not to Social Security or Medicare.</p>
+                  <dl class="money-disclosure__list">
+                    <div class="detail-row"><dt class="detail-label">VA compensation</dt><dd>Tax exempt</dd></div>
+                    <div class="detail-row"><dt class="detail-label">Military retirement</dt><dd>Generally taxable</dd></div>
+                    <div class="detail-row"><dt class="detail-label">Civilian employment</dt><dd>Generally taxable</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <p id="tax-estimate-status" role="status" aria-live="polite" class="app-card-footer px-4 text-p1 leading-6 text-muted">
+                Calculating tax estimates...
+              </p>
+            </section>
+
+            <section data-skeleton="" aria-busy="true" id="deductions" class="app-card app-card--grouped">
+
+              <div class="app-card-header">
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <h2 class="section-title section-title--serif">
+                    Recurring Deductions
+                  </h2>
+
+                  <a href="setup.html?tab=future" class="btn-text shrink-0">
+                    Edit deductions
+                  </a>
+                </div>
+
+                <p class="section-description">
+                  These recurring expenses reduce your projected take-home
+                  income. Amounts come from Plan Setup, shown as monthly equivalents.
+                </p>
+
+              </div>
+
+              <div id="deductions-card" class="app-card-row">
+
+                <div class="space-y-6 p-6">
+
+                  <div class="detail-row">
+                    <div>
+                      <p class="detail-label font-semibold">
+                        Survivor Benefit Plan
+                      </p>
+                      <p class="metric-description mt-1">
+                        Military retirement
+                      </p>
+                    </div>
+
+                    <span id="deduction-sbp" class="detail-value detail-value--serif">—</span>
+                  </div>
+
+                  <div class="detail-row">
+                    <div>
+                      <p class="detail-label font-semibold">TRICARE</p>
+                      <p class="metric-description mt-1">
+                        Healthcare coverage
+                      </p>
+                    </div>
+
+                    <span id="deduction-tricare" class="detail-value detail-value--serif">—</span>
+                  </div>
+
+                  <div class="detail-row">
+                    <div>
+                      <p class="detail-label font-semibold">
+                        Employment Deductions
+                      </p>
+                      <p class="metric-description mt-1">
+                        Retirement contributions and benefits
+                      </p>
+                    </div>
+
+                    <span id="deduction-employment" class="detail-value detail-value--serif">—</span>
+                  </div>
+
+                  <div class="detail-row">
+                    <div>
+                      <p class="detail-label font-semibold">
+                        Other Deductions
+                      </p>
+                      <p class="metric-description mt-1">
+                        User-configured deductions
+                      </p>
+                    </div>
+
+                    <span id="deduction-other" class="detail-value detail-value--serif">—</span>
+                  </div>
+
+                  <div class="detail-row detail-row--total">
+                    <p class="detail-label">Total Monthly Deductions</p>
+                    <p id="deduction-total" class="detail-value detail-value--serif">—</p>
+                  </div>
+
+                </div>
+              </div>
+            </section>
+
+            <div id="tax-disclaimer" class="alert alert-warning flex items-start gap-4 px-6 py-5">
+              <span class="mt-0.5 shrink-0" aria-hidden="true">ⓘ</span>
+              <div class="space-y-2">
+                <p class="alert-title">Tax Estimate Disclaimer</p>
+                <p class="alert-message">
+                  This tool provides simplified tax estimates for retirement
+                  planning and is not an all-inclusive tax calculator.
+                  Federal income tax is estimated using the standard deduction
+                  for your selected filing status. Calculations may include
+                  applicable payroll taxes and supported state taxes but do not
+                  account for every credit, deduction, exemption, or individual
+                  tax circumstance. Actual tax liability may differ.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="money-compare" class="money-panel" role="tabpanel" aria-labelledby="money-tab-compare" tabindex="0" hidden="">
+            <section data-skeleton="" aria-busy="true" id="pay-comparison" aria-labelledby="pay-comparison-heading">
+              <div id="outlook-pay-comparison-scenario" class="app-card app-card--grouped">
+                <!-- Section Header -->
+                <div class="app-card-header">
+                  <h2 id="pay-comparison-heading" class="section-title section-title--serif">Compare to today</h2>
+                  <p class="section-description">
+                    Your household income today next to the projection after you leave. The Gross / Take-home switch on Overview sets which figures show here.
+                  </p>
+                  <p id="outlook-comparison-status" data-reveal="" class="metric-description mt-3">Calculating household income comparison...</p>
+                </div>
+
+                <!-- Household Income Comparison -->
+                <div class="app-card-row app-card-row--divided" style="--cols: 2">
+                  <!-- Current Military Income -->
+                  <article class="app-card-metric p-6">
+                    <h3 class="section-title section-title--serif">Current Military Income</h3>
+                    <p class="metric-description mt-2">Monthly gross compensation</p>
+                    <dl class="mt-4 space-y-5">
+                      <div class="detail-row">
+                        <dt class="detail-label">Base Pay</dt>
+                        <dd id="outlook-base-pay" class="detail-value">—</dd>
+                      </div>
+                      <div class="detail-row">
+                        <dt class="detail-label">BAS</dt>
+                        <dd id="outlook-bas" class="detail-value">—</dd>
+                      </div>
+                      <div class="detail-row">
+                        <dt class="detail-label">BAH</dt>
+                        <dd id="outlook-bah" class="detail-value">—</dd>
+                      </div>
+
+                      <div class="detail-row">
+                        <dt class="detail-label">Special Pay</dt>
+                        <dd id="outlook-special-pay" class="detail-value">—</dd>
+                      </div>
+
+                      <div class="detail-row">
+                        <dt class="detail-label">Spouse Income</dt>
+                        <dd id="outlook-current-spouse" class="detail-value">—</dd>
+                      </div>
+
+                    </dl>
+
+
+                    <!-- Current Taxes and Deductions -->
+
+                    <dl id="outlook-current-net-details" data-reveal="" class="mt-5 space-y-5" hidden="">
+                      <div class="detail-row">
+                        <dt class="detail-label">Estimated Taxes</dt>
+                        <dd id="outlook-current-taxes" class="detail-value">—</dd>
+                      </div>
+                      <div class="detail-row">
+                        <dt class="detail-label">Deductions</dt>
+                        <dd id="outlook-current-deductions" class="detail-value">—</dd>
+                      </div>
+                    </dl>
+
+                    <!-- Current Income Totals -->
+                    <div class="app-card-row--rule mt-5" aria-hidden="true"></div>
+                    <div class="space-y-5 mt-5">
+                      <div class="app-card-metric">
+                        <p id="outlook-current-monthly-label" class="metric-label">Gross Monthly Income</p>
+                        <p id="outlook-mil-gross-monthly" class="metric-value metric-value--serif mt-3">—</p>
+                      </div>
+                      <div class="app-card-metric">
+                        <p id="outlook-current-annual-label" class="metric-label">Gross Annual Income</p>
+                        <p id="outlook-mil-gross-annual" class="metric-value metric-value--serif mt-3">—</p>
+                      </div>
+                    </div>
+                    <p id="outlook-current-income-message" data-reveal="" class="metric-description mt-4" hidden=""></p>
+                  </article>
+
+
+                  <!-- Projected Post-Service Income -->
+                  <article class="app-card-metric p-6">
+                    <h3 class="section-title section-title--serif">Future Post-Service Income</h3>
+                    <p class="metric-description mt-2">Monthly gross compensation</p>
+                    <dl class="mt-4 space-y-5">
+                      <div class="detail-row">
+                        <dt class="detail-label">Retiree Pay</dt>
+                        <dd id="outlook-retiree-pay" class="detail-value">—</dd>
+                      </div>
+                      <div class="detail-row">
+                        <dt class="detail-label">VA Compensation</dt>
+                        <dd id="outlook-va-comp" class="detail-value">—</dd>
+                      </div>
+                      <div class="detail-row">
+                        <dt class="detail-label">Civilian Income</dt>
+                        <dd id="outlook-civ-pay" class="detail-value">—</dd>
+                      </div>
+                      <div class="detail-row">
+                        <dt class="detail-label">Spouse Income</dt>
+                        <dd id="outlook-future-spouse" class="detail-value">—</dd>
+                      </div>
+                    </dl>
+
+                    <!-- Projected Taxes and Deductions -->
+                    <dl id="outlook-projected-net-details" data-reveal="" class="mt-5 space-y-5" hidden="">
+                      <div class="detail-row">
+                        <dt class="detail-label">Estimated Taxes</dt>
+                        <dd id="outlook-projected-taxes" class="detail-value">—</dd>
+                      </div>
+                      <div class="detail-row">
+                        <dt class="detail-label">Deductions</dt>
+                        <dd id="outlook-projected-deductions" class="detail-value">—</dd>
+                      </div>
+                    </dl>
+
+                    <!-- Projected Income Totals -->
+                    <div class="app-card-row--rule mt-5" aria-hidden="true"></div>
+                    <div class="space-y-5 mt-5">
+                      <div class="app-card-metric">
+                        <p id="outlook-projected-monthly-label" class="metric-label">Gross Monthly Income</p>
+                        <p id="outlook-civ-gross-monthly" class="metric-value metric-value--serif mt-3">—</p>
+                      </div>
+                      <div class="app-card-metric">
+                        <p id="outlook-projected-annual-label" class="metric-label">Gross Annual Income</p>
+                        <p id="outlook-civ-gross-annual" class="metric-value metric-value--serif mt-3">—</p>
+                      </div>
+                    </div>
+                    <p id="outlook-projected-income-message" data-reveal="" class="metric-description mt-4" hidden=""></p>
+                  </article>
+                </div>
+
+                <!-- Income Difference -->
+                <h3 id="outlook-comparison-title" class="section-title section-title--serif app-card-row--rule">
+                  Projected Gross Income Difference
+                </h3>
+
+                <div class="app-card-row app-card-row--divided" style="--cols: 3">
+
+                  <article class="app-card-metric p-6">
+
+                    <p class="metric-label">Monthly Change</p>
+
+                    <p id="outlook-monthly-change" class="metric-value metric-value--serif mt-3">
+                      —
+                    </p>
+
+                    <p id="outlook-monthly-change-percent" class="metric-description mt-2">
+                      —
+                    </p>
+
+                  </article>
+
+                  <article class="app-card-metric p-6">
+
+                    <p class="metric-label">Annual Change</p>
+
+                    <p id="outlook-annual-change" class="metric-value metric-value--serif mt-3">
+                      —
+                    </p>
+
+                    <p id="outlook-annual-change-percent" class="metric-description mt-2">
+                      —
+                    </p>
+
+                  </article>
+
+                  <article class="app-card-metric p-6">
+                    <p id="outlook-income-replacement-label" class="metric-label">Annual Income Replacement</p>
+                    <p id="outlook-income-replacement" class="metric-value metric-value--serif mt-3" aria-describedby="outlook-income-replacement-description">
+                      —
+                    </p>
+
+                    <p id="outlook-income-replacement-description" class="metric-description mt-2">
+                      100% represents full income replacement.
+                    </p>
+
+                  </article>
+
+                </div>
+
+
+                <!-- Civilian Salary Requirements -->
+
+                <h3 class="section-title section-title--serif app-card-row--rule">
+                  Civilian Salary Requirements
+                </h3>
+
+                <div class="app-card-row app-card-row--divided" style="--cols: 2">
+
+                  <!-- Gross Break-Even -->
+
+                  <article class="app-card-metric p-6">
+
+                    <p class="metric-label">
+                      Gross Break-Even Salary
+                    </p>
+
+                    <p id="outlook-gross-break-even" class="metric-value metric-value--serif mt-3">
+                      —
+                    </p>
+
+                    <p id="outlook-gross-break-even-monthly" class="metric-description mt-2">
+                      —
+                    </p>
+
+                    <p class="metric-description mt-4">
+                      Annual civilian salary required to maintain
+                      current gross household income.
+                    </p>
+
+                    <p id="outlook-gross-break-even-difference" class="metric-description mt-3" hidden=""></p>
+
+                    <p id="outlook-gross-break-even-message" data-reveal="" class="metric-description mt-3" hidden=""></p>
+
+                  </article>
+
+
+                  <!-- Net Break-Even -->
+
+                  <article class="app-card-metric p-6">
+
+                    <p class="metric-label">
+                      Net Break-Even Salary
+                    </p>
+
+                    <p id="outlook-net-break-even" class="metric-value metric-value--serif mt-3">
+                      —
+                    </p>
+
+                    <p id="outlook-net-break-even-monthly" class="metric-description mt-2">
+                      —
+                    </p>
+
+                    <p class="metric-description mt-4">
+                      Annual civilian salary required to maintain
+                      current estimated household take-home income.
+                    </p>
+
+                    <p id="outlook-net-break-even-difference" class="metric-description mt-3" hidden=""></p>
+
+                    <p id="outlook-net-break-even-message" data-reveal="" class="metric-description mt-3" hidden=""></p>
+
+                  </article>
+
+                </div>
+                <p class="metric-description money-note">Income comparisons are annualized estimates based on your configured compensation, taxes, deductions and retirement assumptions.</p>
+              </div>
+            </section>
+          </section>
+          </div>
+
+          <footer class="app-card-footer mt-16 text-p1 leading-6 text-muted">
+            All figures are planning estimates. Retired pay is computed by DFAS from your official record; taxes depend
+            on your full return; VA amounts depend on VA's rating decision. This is not an official DoD, DFAS, VA or IRS
+            product.
+          </footer>
+        </main>
+      </div>
+    </div>
+    
+    
+  
+
+</body></html>

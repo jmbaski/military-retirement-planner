@@ -1,0 +1,72 @@
+{
+  "format": "retirement-planner-resources",
+  "version": 1,
+  "exportedAt": "2026-12-18T20:20:23.387Z",
+  "resources": [
+    {
+      "id": "8dae66be-5264-41d6-87ea-7c8f348cfde4",
+      "category": "transition",
+      "url": "https://dav.org/",
+      "shareable": true,
+      "title": "DAV Transition Service Office",
+      "organization": "Disabled American Veterans (DAV)",
+      "contact": "NSO Office - TSO Eglin AFB",
+      "phone": "850-882-4040",
+      "email": "",
+      "address": "96 FSS/DAV Bldg 210 Rm 167-B\n310 W Van Matre Ave\nEglin AFB, Florida 32542",
+      "notes": ""
+    },
+    {
+      "id": "8da83083-0341-4a82-9e11-f6f1e030fcf0",
+      "category": "transition",
+      "url": "https://dav.org/",
+      "shareable": true,
+      "title": "DAV National Service Office",
+      "organization": "Disabled American Veterans (DAV)",
+      "contact": "DAV NSO",
+      "phone": "727-319-7444",
+      "email": "",
+      "address": "VA Regional Office\nBay Pines, FL 33744",
+      "notes": ""
+    },
+    {
+      "id": "fc0ba702-9e5a-4945-b81a-0aec3c117f19",
+      "category": "other",
+      "url": "https://www.chatgpt.com/veterans-claim",
+      "shareable": true,
+      "title": "ChatGPT Plus (1 year)",
+      "organization": "OpenAI",
+      "contact": "",
+      "phone": "",
+      "email": "",
+      "address": "",
+      "notes": "OpenAI is providing Service members a one-year free subscription to ChatGPT Plus. Verify through the link provided or ID.me"
+    },
+    {
+      "id": "f6ec47bf-8918-4653-ab68-54b2dab98dd9",
+      "category": "other",
+      "url": "https://www.linkedin.com/",
+      "shareable": true,
+      "title": "LinkedIn Premium",
+      "organization": "LinkedIn",
+      "contact": "",
+      "phone": "",
+      "email": "",
+      "address": "",
+      "notes": "LinkedIn Premium free for 1 year. Get it through Hire Heroes USA, Hiring our Heroes, or Student Veterans of America after one of their career programs. Also a direct sign up on LinkedIn's website."
+    },
+    {
+      "id": "1943e537-186c-47b1-9936-369b5d87d75b",
+      "category": "other",
+      "url": "",
+      "shareable": true,
+      "title": "100,000 Hilton Honors Points",
+      "organization": "Hilton",
+      "contact": "",
+      "phone": "",
+      "email": "HiltonHonors@naswa.org",
+      "address": "",
+      "notes": "Hilton gives transitioning Service Members 100,000 points for free to use for job interviews, certification training, or pre-employment testing. Email with yuour reason, your state, and your Hilton Honors number."
+    }
+  ]
+}

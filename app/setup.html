@@ -1,0 +1,770 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Setup | Retirement Planner</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <!-- Tailwind CSS -->
+    
+
+    <!-- CSS and JS links -->
+    <link rel="stylesheet" href="assets/css/app.css">
+    
+
+  <link rel="stylesheet" href="assets/css/setup.tailwind.css"><script src="assets/js/setup.bundle.js" defer=""></script></head>
+  <body id="setup-page" class="app-body page--setup antialiased">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="min-h-screen lg:grid lg:grid-cols-[clamp(240px,16.25vw,300px)_minmax(0,1fr)]">
+
+    <!-- Navigation side bar -->
+    <aside id="sidebar" class="workspace-sidebar fixed inset-y-0 left-0 z-50 flex w-full -translate-x-full flex-col
+           transition-transform duration-250 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
+
+      <!-- Brand -->
+      <div class="workspace-sidebar-brand">
+        <a href="index.html" class="workspace-brand">
+          <img src="assets/img/logo-mark.png" alt="" class="workspace-brand-logo" width="44" height="44">
+          <span class="workspace-brand-name">Military Retirement</span>
+          <span class="workspace-brand-subtitle">Planner</span>
+        </a>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 overflow-y-auto px-4 py-8" aria-label="Main Navigation">
+        <p class="workspace-nav-heading">Workspace</p>
+        <div class="space-y-1">
+          <a href="index.html" class="workspace-nav-link">Home</a>
+          <a href="timeline.html" class="workspace-nav-link">Timeline</a>
+          <!-- Shown once a ceremony date is saved (utils/shell.js, Ceremony link). -->
+          <a href="ceremony.html" class="workspace-nav-link workspace-nav-link--ceremony" data-nav="ceremony" hidden=""><span class="ceremony-link__pole" aria-hidden="true"></span><span class="ceremony-link__label">Ceremony<span class="ceremony-link__star" aria-hidden="true">★</span></span></a>
+          <a href="claims.html" class="workspace-nav-link">VA claims</a>
+          <a href="money.html" class="workspace-nav-link">Money</a>
+        </div>
+        <p class="workspace-nav-heading">Reference</p>
+        <div class="space-y-1">
+          <a href="resources.html" class="workspace-nav-link">Resources</a>
+          <a href="setup.html" class="workspace-nav-link" aria-current="page">Plan Setup</a>
+          <a href="about.html" class="workspace-nav-link">About</a>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="workspace-sidebar-footer">
+        <p>Plan with confidence.</p>
+        <p class="mt-1 opacity-60">Military Retirement Planner</p>
+      </div>
+    </aside>
+
+
+    <!-- Main Content -->
+
+      <div class="min-w-0">
+        <header class="workspace-header">
+          <div class="flex items-center gap-4">
+            <a href="index.html" class="workspace-header-brand">
+              <img src="assets/img/logo-mark.png" alt="" class="workspace-header-brand-logo" width="32" height="32">
+              <span class="workspace-header-brand-name">Military Retirement Planner</span>
+            </a>
+
+            <span class="workspace-header-label">Retirement Planning Workspace</span>
+          </div>
+        </header>
+
+        <main class="workspace-content workspace-main" id="main-content" tabindex="-1">
+          <section class="page-intro">
+            <h1 class="page-title page-title--serif">Plan Setup</h1>
+            <p class="page-intro-description">
+              Your service, household and income details. Changes save as you go
+              and show up across the planner.
+            </p>
+          </section>
+
+          <!-- Tab bar. Status dots and their screen-reader text are filled in by the page script. -->
+          <div class="plan-tabs setup-tabs" role="tablist" aria-label="Plan Setup sections">
+            <button type="button" class="plan-tab" role="tab" id="tab-service" data-tab="service" aria-controls="panel-service" aria-selected="true">
+              Service <span class="plan-dot" aria-hidden="true"></span><span class="sr-only" data-dot-text=""></span>
+            </button>
+            <button type="button" class="plan-tab" role="tab" id="tab-transition" data-tab="transition" aria-controls="panel-transition" aria-selected="false" tabindex="-1">
+              Transition <span class="plan-dot" aria-hidden="true"></span><span class="sr-only" data-dot-text=""></span>
+            </button>
+            <button type="button" class="plan-tab" role="tab" id="tab-household" data-tab="household" aria-controls="panel-household" aria-selected="false" tabindex="-1">
+              Household <span class="plan-dot" aria-hidden="true"></span><span class="sr-only" data-dot-text=""></span>
+            </button>
+            <button type="button" class="plan-tab" role="tab" id="tab-income" data-tab="income" aria-controls="panel-income" aria-selected="false" tabindex="-1">
+              Income <span class="plan-dot" aria-hidden="true"></span><span class="sr-only" data-dot-text=""></span>
+            </button>
+            <button type="button" class="plan-tab" role="tab" id="tab-future" data-tab="future" aria-controls="panel-future" aria-selected="false" tabindex="-1">
+              Future Income <span class="plan-dot" aria-hidden="true"></span><span class="sr-only" data-dot-text=""></span>
+            </button>
+            <button type="button" class="plan-tab" role="tab" id="tab-data" data-tab="data" aria-controls="panel-data" aria-selected="false" tabindex="-1">
+              Data &amp; Backup <span class="plan-dot" data-state="none" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="plan-panels">
+          <form id="settings-form" novalidate="">
+
+            <!-- ======================================================
+                 SERVICE
+                 ====================================================== -->
+            <section data-skeleton="" aria-busy="true" id="panel-service" class="plan-panel" role="tabpanel" aria-labelledby="tab-service" tabindex="0">
+              <header class="plan-panel__head">
+                <h2 class="section-title section-title--serif">Service</h2>
+                <p class="section-description">Your service dates and retirement pay system.</p>
+              </header>
+
+              <div class="plan-grid">
+                <div class="plan-field">
+                  <label for="branch" class="form-label ml-2">Branch</label>
+                  <select id="branch" name="service.branch" class="form-control">
+                    <option value="navy">U.S. Navy</option>
+                    <option value="army">U.S. Army</option>
+                    <option value="airforce">U.S. Air Force</option>
+                    <option value="marinecorps">U.S. Marine Corps</option>
+                    <option value="spaceforce">U.S. Space Force</option>
+                    <option value="coastguard">U.S. Coast Guard (Preview)</option>
+                  </select>
+                  <div data-show-if="coastguard" class="plan-note">
+                    Coast Guard theming only for now; its retirement rules are coming later.
+                  </div>
+                </div>
+
+                <div class="plan-field">
+                  <label for="rank" class="form-label ml-2">Pay grade</label>
+                  <select id="rank" name="service.rank" class="form-control">
+                    <option value="">Select pay grade</option>
+                    <optgroup label="Enlisted">
+                      <option value="E1">E-1</option>
+                      <option value="E2">E-2</option>
+                      <option value="E3">E-3</option>
+                      <option value="E4">E-4</option>
+                      <option value="E5">E-5</option>
+                      <option value="E6">E-6</option>
+                      <option value="E7">E-7</option>
+                      <option value="E8">E-8</option>
+                      <option value="E9">E-9</option>
+                    </optgroup>
+                    <optgroup label="Warrant Officer">
+                      <option value="W1">W-1</option>
+                      <option value="W2">W-2</option>
+                      <option value="W3">W-3</option>
+                      <option value="W4">W-4</option>
+                      <option value="W5">W-5</option>
+                    </optgroup>
+                    <optgroup label="Commissioned Officer">
+                      <option value="O1">O-1</option>
+                      <option value="O2">O-2</option>
+                      <option value="O3">O-3</option>
+                      <option value="O4">O-4</option>
+                      <option value="O5">O-5</option>
+                      <option value="O6">O-6</option>
+                      <option value="O7">O-7</option>
+                      <option value="O8">O-8</option>
+                      <option value="O9">O-9</option>
+                      <option value="O10">O-10</option>
+                    </optgroup>
+                  </select>
+                </div>
+
+                <div class="plan-field">
+                  <label for="adsd" class="form-label ml-2">Active duty start date (ADSD)</label>
+                  <input id="adsd" name="service.adsd" type="date" class="form-control">
+                </div>
+
+                <div class="plan-field">
+                  <label for="etsType" class="form-label ml-2">ETS type</label>
+                  <select id="etsType" name="service.etsType" class="form-control">
+                    <option value="retirement">Retirement</option>
+                    <option value="separation">Separation</option>
+                  </select>
+                </div>
+
+                <div class="plan-field">
+                  <label for="ets" class="form-label ml-2">ETS date</label>
+                  <input id="ets" name="service.ets" type="date" class="form-control">
+                </div>
+
+                <div class="plan-field" data-show-if="retirement">
+                  <label for="ceremonyDate" class="form-label ml-2">Ceremony date</label>
+                  <input id="ceremonyDate" name="service.ceremonyDate" type="date" class="form-control">
+                </div>
+
+                <div class="plan-field">
+                  <label for="paySystem" class="form-label ml-2">Retirement pay system</label>
+                  <select id="paySystem" name="service.paySystem" class="form-control" aria-describedby="pay-system-hint">
+                    <option value="brs" selected="">Blended Retirement System</option>
+                    <option value="high3">High-3</option>
+                  </select>
+                  <p id="pay-system-hint" class="form-hint">Chosen from your ADSD unless you change it.</p>
+                  <!-- Kept outside the hint: the validator rewrites hint text, which would delete the button. -->
+                  <button id="auto-pay-system" type="button" class="btn-text justify-self-start">
+                    Use automatic
+                  </button>
+                </div>
+
+                <div class="plan-field">
+                  <label for="high3Average" class="form-label ml-2">36-month pay average ($/month)</label>
+                  <!-- Calculated, not typed: change it with the override under Advanced overrides. -->
+                  <input id="high3Average" class="form-control form-control--calculated" type="text" readonly="" placeholder="Calculated from grade and dates" aria-describedby="high3-source">
+                  <p id="high3-source" class="form-hint high3-source" aria-live="polite">Fills in from your pay grade, ADSD and ETS date.</p>
+                </div>
+              </div>
+
+              <details class="plan-advanced">
+                <summary>Advanced overrides</summary>
+                <div class="plan-grid">
+                  <div class="plan-field">
+                    <label for="serviceOverrideMonths" class="form-label">Creditable service (months)</label>
+                    <input id="serviceOverrideMonths" name="retirement.serviceOverrideMonths" class="form-control" type="number" min="0" step="1" inputmode="numeric" placeholder="Automatic" aria-describedby="service-override-hint">
+                    <p id="service-override-hint" class="form-hint">Replaces the time counted from your ADSD, for retirement and current pay.</p>
+                  </div>
+
+                  <div class="plan-field">
+                    <label for="high3Override" class="form-label">36-month pay average ($/month)</label>
+                    <input id="high3Override" name="retirement.high3Override" class="form-control" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Automatic" aria-describedby="high3-override-hint">
+                    <p id="high3-override-hint" class="form-hint">Replaces the calculated average, for example after a promotion. Clear it to use calculated amount.</p>
+                  </div>
+
+                  <div class="plan-field">
+                    <!-- The year and the automatic rate are filled in by the page script. -->
+                    <label for="nextRaisePercent" class="form-label"><span id="next-raise-label">Next year's</span> pay raise (%)</label>
+                    <input id="nextRaisePercent" name="retirement.nextRaisePercent" class="form-control" type="number" min="0" max="20" step="0.1" inputmode="decimal" placeholder="Automatic">
+                  </div>
+                </div>
+              </details>
+            </section>
+
+            <!-- ======================================================
+                 TRANSITION
+                 ====================================================== -->
+            <section data-skeleton="" aria-busy="true" id="panel-transition" class="plan-panel" role="tabpanel" aria-labelledby="tab-transition" tabindex="0" hidden="">
+              <header class="plan-panel__head">
+                <h2 class="section-title section-title--serif">Transition</h2>
+                <p class="section-description">SkillBridge and the leave you plan to take before your ETS date.</p>
+              </header>
+
+              <div class="plan-grid">
+                <div class="plan-field plan-field--wide">
+                  <label for="skillbridge" class="plan-check">
+                    <input id="skillbridge" type="checkbox" name="transition.skillbridge" class="form-checkbox">
+                    I plan to do SkillBridge
+                  </label>
+                </div>
+
+                <div class="plan-field" data-show-if="skillbridge" data-dot="needed">
+                  <label for="skillbridgeMaxDays" class="form-label">SkillBridge days</label>
+                  <input id="skillbridgeMaxDays" name="transition.skillbridgeMaxDays" type="number" min="0" max="180" step="1" inputmode="numeric" class="form-control" aria-describedby="skillbridge-days-hint">
+                  <p id="skillbridge-days-hint" class="form-hint">Up to 180, subject to command approval.</p>
+                </div>
+
+                <div class="plan-field">
+                  <label for="terminalLeaveDays" class="form-label">Terminal leave days</label>
+                  <input id="terminalLeaveDays" name="transition.terminalLeaveDays" type="number" min="0" step="1" inputmode="numeric" class="form-control">
+                </div>
+
+                <div class="plan-field">
+                  <label for="houseHuntingDays" class="form-label">House hunting days</label>
+                  <input id="houseHuntingDays" name="transition.houseHuntingDays" type="number" min="0" max="10" step="1" inputmode="numeric" class="form-control">
+                </div>
+
+                <div class="plan-field">
+                  <label for="jobHuntingDays" class="form-label">Job hunting days</label>
+                  <input id="jobHuntingDays" name="transition.jobHuntingDays" type="number" min="0" max="10" step="1" inputmode="numeric" class="form-control">
+                </div>
+              </div>
+            </section>
+
+            <!-- ======================================================
+                 HOUSEHOLD
+                 ====================================================== -->
+            <section data-skeleton="" aria-busy="true" id="panel-household" class="plan-panel" role="tabpanel" aria-labelledby="tab-household" tabindex="0" hidden="">
+              <header class="plan-panel__head">
+                <h2 class="section-title section-title--serif">Household</h2>
+                <p class="section-description">Who is in your household, and how you file taxes.</p>
+              </header>
+
+              <div class="plan-grid">
+                <div class="plan-field">
+                  <label for="maritalStatus" class="form-label">Marital status</label>
+                  <select id="maritalStatus" name="household.maritalStatus" class="form-control" aria-describedby="marital-hint">
+                    <option value="single">Single</option>
+                    <option value="married">Married</option>
+                    <option value="divorced">Divorced</option>
+                    <option value="widowed">Widowed</option>
+                  </select>
+                  <p id="marital-hint" class="form-hint">Married adds your spouse to BAH, VA and income estimates.</p>
+                </div>
+
+                <div class="plan-field">
+                  <label for="children" class="form-label">Dependent children</label>
+                  <input id="children" name="household.children" type="number" min="0" step="1" inputmode="numeric" class="form-control" aria-describedby="children-hint">
+                  <p id="children-hint" class="form-hint">Under 18, or 18 to 23 and in school.</p>
+                </div>
+
+                <div class="plan-field">
+                  <label for="childrenInSchool" class="form-label">Children 18 to 23 in school</label>
+                  <input id="childrenInSchool" name="household.childrenInSchool" type="number" min="0" step="1" inputmode="numeric" class="form-control" aria-describedby="children-school-hint">
+                  <p id="children-school-hint" class="form-hint">Of your dependent children. VA pays a school-child amount for each.</p>
+                </div>
+
+                <div class="plan-field">
+                  <label for="dependentParents" class="form-label">Dependent parents (VA)</label>
+                  <input id="dependentParents" name="household.dependentParents" type="number" min="0" max="2" step="1" inputmode="numeric" class="form-control" aria-describedby="parents-hint">
+                  <p id="parents-hint" class="form-hint">Parents VA counts as your dependents, up to 2. Used for VA compensation only.</p>
+                </div>
+
+                <div class="plan-field">
+                  <label for="otherDependents" class="form-label">Other dependents</label>
+                  <input id="otherDependents" name="household.otherDependents" type="number" min="0" step="1" inputmode="numeric" class="form-control">
+                </div>
+
+                <div class="plan-field">
+                  <label for="filingStatus" class="form-label">Tax filing status</label>
+                  <select id="filingStatus" name="financial.filingStatus" class="form-control">
+                    <option value="single">Single</option>
+                    <option value="mfj">Married filing jointly</option>
+                    <option value="mfs">Married filing separately</option>
+                    <option value="hoh">Head of household</option>
+                    <option value="qss">Qualifying surviving spouse</option>
+                  </select>
+                </div>
+
+                <div class="plan-field">
+                  <label for="state" class="form-label">State of residence</label>
+                  <div class="relative">
+                    <input id="state" type="text" class="form-control plan-combobox" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="state-options" aria-haspopup="listbox" autocomplete="off" spellcheck="false" placeholder="Start typing a state">
+                    <div id="state-options" role="listbox" aria-label="States" class="search-results hidden"></div>
+                  </div>
+                  <input id="state-value" type="hidden" name="financial.state" class="form-control">
+                  <p id="state-tax-hint" class="form-hint" hidden=""></p>
+                </div>
+
+                <p id="filing-nudge" class="plan-nudge" role="status" hidden="">
+                  Filing jointly or separately usually means married.
+                  <button id="filing-nudge-fix" type="button">Set marital status to Married</button>
+                </p>
+              </div>
+
+              <details class="plan-advanced">
+                <summary>Advanced overrides</summary>
+                <div class="plan-grid">
+                  <div class="plan-field">
+                    <label for="taxYear" class="form-label">Tax year</label>
+                    <input id="taxYear" name="financial.taxYear" type="number" min="2020" max="2100" step="1" inputmode="numeric" class="form-control" aria-describedby="tax-year-hint">
+                    <p id="tax-year-hint" class="form-hint">Tax tables are available for 2026.</p>
+                  </div>
+                </div>
+              </details>
+            </section>
+
+            <!-- ======================================================
+                 INCOME (current)
+                 ====================================================== -->
+            <section data-skeleton="" aria-busy="true" id="panel-income" class="plan-panel" role="tabpanel" aria-labelledby="tab-income" tabindex="0" hidden="">
+              <header class="plan-panel__head">
+                <h2 class="section-title section-title--serif">Income</h2>
+                <p class="section-description">What your household earns today, while you're on active duty.</p>
+              </header>
+
+              <div class="plan-income">
+                <div>
+                  <div class="plan-group">
+                    <h3 class="plan-group__title">Allowances</h3>
+                    <p class="plan-group__hint">Basic pay comes from your pay grade and years of service.</p>
+                    <div class="plan-grid">
+                      <div class="plan-field">
+                        <label for="militaryBasEnabled" class="plan-check">
+                          <input id="militaryBasEnabled" name="militaryIncome.basEnabled" type="checkbox" class="form-checkbox">
+                          Include BAS
+                        </label>
+                      </div>
+
+                      <div class="plan-field">
+                        <label for="militaryBasII" class="plan-check">
+                          <input id="militaryBasII" name="militaryIncome.basII" type="checkbox" class="form-checkbox" aria-describedby="bas2-hint">
+                          I receive BAS II
+                        </label>
+                        <p id="bas2-hint" class="form-hint">Eligible enlisted members only.</p>
+                      </div>
+
+                      <div class="plan-field plan-field--wide">
+                        <label for="militaryBahEnabled" class="plan-check">
+                          <input id="militaryBahEnabled" name="militaryIncome.bahEnabled" type="checkbox" class="form-checkbox">
+                          Include BAH
+                        </label>
+                      </div>
+
+                      <div class="plan-field">
+                        <label for="militaryDutyStationZip" class="form-label">Duty station ZIP</label>
+                        <input id="militaryDutyStationZip" name="militaryIncome.dutyStationZip" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="00000" autocomplete="off" data-pattern-message="Enter a five-digit ZIP code." class="form-control">
+                      </div>
+
+                      <div class="plan-field">
+                        <label for="militaryBahWithDependents" class="form-label">BAH rate</label>
+                        <select id="militaryBahWithDependents" name="militaryIncome.bahWithDependents" class="form-control">
+                          <option value="">From household</option>
+                          <option value="true">With dependents</option>
+                          <option value="false">Without dependents</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="plan-group">
+                    <h3 class="plan-group__title">Other income</h3>
+                    <div class="plan-grid plan-grid--align-end">
+                      <div class="plan-field">
+                        <label for="militarySpecialPayMonthly" class="form-label">Special and incentive pay ($/month)</label>
+                        <input id="militarySpecialPayMonthly" name="militaryIncome.specialPayMonthly" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" class="form-control">
+                      </div>
+
+                      <div class="plan-field" data-show-if="married">
+                        <label for="militarySpouseAnnualSalary" class="form-label">Spouse's current income ($/year)</label>
+                        <input id="militarySpouseAnnualSalary" name="militaryIncome.spouseAnnualSalary" type="number" min="0" step="0.01" inputmode="decimal" placeholder="None" class="form-control">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="plan-group">
+                    <h3 class="plan-group__title">Monthly deductions</h3>
+                    <p class="plan-group__hint">Recurring amounts taken out of pay today. Leave out taxes.</p>
+                    <div class="plan-grid">
+                      <div class="plan-field">
+                        <label for="militaryMemberDeductionsMonthly" class="form-label">From your pay ($/month)</label>
+                        <input id="militaryMemberDeductionsMonthly" name="militaryIncome.memberDeductionsMonthly" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" class="form-control">
+                      </div>
+
+                      <div class="plan-field" data-show-if="married">
+                        <label for="militarySpouseDeductionsMonthly" class="form-label">From spouse's pay ($/month)</label>
+                        <input id="militarySpouseDeductionsMonthly" name="militaryIncome.spouseDeductionsMonthly" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" class="form-control">
+                      </div>
+
+                      <div class="plan-field">
+                        <label for="militaryOtherDeductionsMonthly" class="form-label">Other ($/month)</label>
+                        <input id="militaryOtherDeductionsMonthly" name="militaryIncome.otherDeductionsMonthly" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" class="form-control">
+                      </div>
+                    </div>
+                  </div>
+
+                  <details class="plan-advanced">
+                    <summary>Advanced overrides</summary>
+                    <div class="plan-grid">
+                      <div class="plan-field">
+                        <label for="militaryBasePayOverride" class="form-label">Basic pay ($/month)</label>
+                        <input id="militaryBasePayOverride" name="militaryIncome.basePayOverride" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Automatic" class="form-control">
+                      </div>
+
+                      <div class="plan-field">
+                        <label for="militaryBasOverride" class="form-label">BAS ($/month)</label>
+                        <input id="militaryBasOverride" name="militaryIncome.basOverride" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Automatic" class="form-control">
+                      </div>
+
+                      <div class="plan-field">
+                        <label for="militaryBahOverride" class="form-label">BAH ($/month)</label>
+                        <input id="militaryBahOverride" name="militaryIncome.bahOverride" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Automatic" class="form-control" aria-describedby="bah-override-hint">
+                        <p id="bah-override-hint" class="form-hint">For rate protection or overseas housing allowance.</p>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+
+                <!-- Current Compensation Preview (filled in by calculators/military-income.js) -->
+                <aside class="plan-income__preview">
+                  <div id="military-income-preview" class="app-card p-5 military-preview" aria-labelledby="military-preview-title" aria-busy="false" data-status="idle">
+                    <div class="military-preview__header">
+                      <div>
+                        <h3 id="military-preview-title" class="font-semibold">Current compensation</h3>
+                        <p class="text-p2 text-muted" data-preview="dataset">Current military pay tables</p>
+                      </div>
+                      <span class="military-preview__status" data-preview="status" role="status" aria-live="polite">
+                        Awaiting calculation
+                      </span>
+                    </div>
+
+                    <!-- Compensation Breakdown -->
+                    <dl class="military-preview__breakdown">
+                      <div class="military-preview__row">
+                        <dt>
+                          <span class="font-medium">Basic Pay</span>
+                          <span class="military-preview__detail" data-preview="basePay-detail">—</span>
+                        </dt>
+                        <dd data-preview="basePay">—</dd>
+                      </div>
+
+                      <div class="military-preview__row">
+                        <dt>
+                          <span class="font-medium">BAS</span>
+                          <span class="military-preview__detail" data-preview="bas-detail">—</span>
+                        </dt>
+                        <dd data-preview="bas">—</dd>
+                      </div>
+
+                      <div class="military-preview__row">
+                        <dt>
+                          <span class="font-medium">BAH</span>
+                          <span class="military-preview__detail" data-preview="bah-detail">—</span>
+                        </dt>
+                        <dd data-preview="bah">—</dd>
+                      </div>
+
+                      <div class="military-preview__row">
+                        <dt>
+                          <span class="font-medium">Special Pay</span>
+                          <span class="military-preview__detail" data-preview="specialPay-detail">—</span>
+                        </dt>
+                        <dd data-preview="specialPay">—</dd>
+                      </div>
+                      <div class="military-preview__row">
+                        <dt>
+                          <span class="font-medium">Spouse Income</span>
+                          <span class="military-preview__detail" data-preview="spouseIncome-detail">—</span>
+                        </dt>
+                        <dd data-preview="spouseIncome">—</dd>
+                      </div>
+                    </dl>
+
+                    <!-- Gross Income Totals -->
+                    <div class="military-preview__totals">
+                      <div class="military-preview__total">
+                        <p class="military-preview__label">Military Gross Monthly</p>
+                        <p class="military-preview__amount" data-preview="member-monthly">—</p>
+                        <p class="military-preview__detail"><span data-preview="member-annual">—</span> annually</p>
+                      </div>
+
+                      <div class="military-preview__total">
+                        <p class="military-preview__label">Household Gross Monthly</p>
+                        <p class="military-preview__amount" data-preview="household-monthly">—</p>
+                        <p class="military-preview__detail"><span data-preview="household-annual">—</span> annually</p>
+                      </div>
+                    </div>
+
+                    <!-- Income Composition -->
+                    <div class="military-preview__composition" data-preview="composition" hidden="">
+                      <div class="military-preview__bar" aria-hidden="true">
+                        <span data-segment="basePay" class="military-preview__segment--base"></span>
+                        <span data-segment="bas" class="military-preview__segment--bas"></span>
+                        <span data-segment="bah" class="military-preview__segment--bah"></span>
+                        <span data-segment="specialPay" class="military-preview__segment--special"></span>
+                        <span data-segment="spouseIncome" class="military-preview__segment--spouse"></span>
+                      </div>
+
+                      <div class="military-preview__legend">
+                        <span><i class="military-preview__segment--base" aria-hidden="true"></i>Basic Pay</span>
+                        <span><i class="military-preview__segment--bas" aria-hidden="true"></i>BAS</span>
+                        <span><i class="military-preview__segment--bah" aria-hidden="true"></i>BAH</span>
+                        <span><i class="military-preview__segment--special" aria-hidden="true"></i>Special Pay</span>
+                        <span><i class="military-preview__segment--spouse" aria-hidden="true"></i>Spouse</span>
+                      </div>
+                    </div>
+
+                    <!-- Deductions -->
+                    <dl class="military-preview__deductions">
+                      <div class="military-preview__row">
+                        <dt>Monthly deductions</dt>
+                        <dd data-preview="deductions-monthly">—</dd>
+                      </div>
+                    </dl>
+
+                    <!-- Calculation Issues -->
+                    <div class="military-preview__issues" data-preview="issues" hidden="">
+                      <p class="font-semibold">Notices</p>
+                      <ul data-preview="issue-list"></ul>
+                    </div>
+
+                    <p class="military-preview__detail">Updates as you type. Taxes are not included.</p>
+                  </div>
+                </aside>
+              </div>
+            </section>
+
+            <!-- ======================================================
+                 FUTURE INCOME
+                 ====================================================== -->
+            <section data-skeleton="" aria-busy="true" id="panel-future" class="plan-panel" role="tabpanel" aria-labelledby="tab-future" tabindex="0" hidden="">
+              <header class="plan-panel__head">
+                <h2 class="section-title section-title--serif">Future Income</h2>
+                <p class="section-description">Civilian pay and deductions after you leave the service.</p>
+              </header>
+
+              <div class="plan-group">
+                <h3 class="plan-group__title">Your civilian job</h3>
+                <p class="plan-group__hint">Enter a salary or an hourly rate. An hourly rate wins if you enter both.</p>
+                <div class="plan-grid">
+                  <div class="plan-field" data-dot-group="member-pay">
+                    <label for="memberAnnualSalary" class="form-label">Salary ($/year)</label>
+                    <input id="memberAnnualSalary" name="employment.memberAnnualSalary" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 90000" class="form-control">
+                  </div>
+                  <div class="plan-field" data-dot-group="member-pay">
+                    <label for="memberHourlyRate" class="form-label">Hourly rate</label>
+                    <input id="memberHourlyRate" name="employment.memberHourlyRate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Optional" class="form-control">
+                  </div>
+                  <div class="plan-field">
+                    <label for="memberHoursPerWeek" class="form-label">Hours per week</label>
+                    <input id="memberHoursPerWeek" name="employment.memberHoursPerWeek" type="number" min="0" max="168" step="any" inputmode="decimal" class="form-control">
+                  </div>
+                  <div class="plan-field">
+                    <label for="memberWeeksPerYear" class="form-label">Weeks per year</label>
+                    <input id="memberWeeksPerYear" name="employment.memberWeeksPerYear" type="number" min="0" max="52" step="any" inputmode="decimal" class="form-control">
+                  </div>
+                </div>
+                <dl class="app-card app-card--inset mt-6 grid grid-cols-2 gap-4 p-5 sm:grid-cols-4">
+                  <div><dt class="metric-label">Annual</dt><dd id="member-gross-annual" class="metric-value metric-value--serif metric-value--compact mt-2">—</dd></div>
+                  <div><dt class="metric-label">Monthly</dt><dd id="member-gross-monthly" class="metric-value metric-value--serif metric-value--compact mt-2">—</dd></div>
+                  <div><dt class="metric-label">Weekly</dt><dd id="member-gross-weekly" class="metric-value metric-value--serif metric-value--compact mt-2">—</dd></div>
+                  <div><dt class="metric-label">Hourly</dt><dd id="member-gross-hourly" class="metric-value metric-value--serif metric-value--compact mt-2">—</dd></div>
+                </dl>
+              </div>
+
+              <div class="plan-group" data-show-if="married">
+                <h3 class="plan-group__title">Your spouse's job</h3>
+                <div class="plan-grid">
+                  <div class="plan-field" data-dot-group="spouse-pay">
+                    <label for="spouseAnnualSalary" class="form-label">Salary ($/year)</label>
+                    <input id="spouseAnnualSalary" name="employment.spouseAnnualSalary" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Optional" class="form-control">
+                  </div>
+                  <div class="plan-field" data-dot-group="spouse-pay">
+                    <label for="spouseHourlyRate" class="form-label">Hourly rate</label>
+                    <input id="spouseHourlyRate" name="employment.spouseHourlyRate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Optional" class="form-control">
+                  </div>
+                  <div class="plan-field">
+                    <label for="spouseHoursPerWeek" class="form-label">Hours per week</label>
+                    <input id="spouseHoursPerWeek" name="employment.spouseHoursPerWeek" type="number" min="0" max="168" step="any" inputmode="decimal" class="form-control">
+                  </div>
+                  <div class="plan-field">
+                    <label for="spouseWeeksPerYear" class="form-label">Weeks per year</label>
+                    <input id="spouseWeeksPerYear" name="employment.spouseWeeksPerYear" type="number" min="0" max="52" step="any" inputmode="decimal" class="form-control">
+                  </div>
+                </div>
+                <dl class="app-card app-card--inset mt-6 grid grid-cols-2 gap-4 p-5 sm:grid-cols-4">
+                  <div><dt class="metric-label">Annual</dt><dd id="spouse-gross-annual" class="metric-value metric-value--serif metric-value--compact mt-2">—</dd></div>
+                  <div><dt class="metric-label">Monthly</dt><dd id="spouse-gross-monthly" class="metric-value metric-value--serif metric-value--compact mt-2">—</dd></div>
+                  <div><dt class="metric-label">Weekly</dt><dd id="spouse-gross-weekly" class="metric-value metric-value--serif metric-value--compact mt-2">—</dd></div>
+                  <div><dt class="metric-label">Hourly</dt><dd id="spouse-gross-hourly" class="metric-value metric-value--serif metric-value--compact mt-2">—</dd></div>
+                </dl>
+
+                <div class="plan-grid mt-8">
+                  <div class="plan-field plan-field--wide">
+                    <label for="spouseThresholdEnabled" class="plan-check">
+                      <input id="spouseThresholdEnabled" type="checkbox" name="employment.spouseThresholdEnabled" class="form-checkbox">
+                      Compare a spouse-at-home scenario
+                    </label>
+                  </div>
+                  <div class="plan-field">
+                    <label for="spouseThresholdAnnual" class="form-label">Your income needed ($/year)</label>
+                    <input id="spouseThresholdAnnual" name="employment.spouseThresholdAnnual" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 120000" class="form-control">
+                  </div>
+                  <div id="spouse-threshold-status" role="status" aria-live="polite" class="alert alert-info alert-message p-4">
+                    Turn on the comparison to see whether your income alone reaches the amount.
+                  </div>
+                </div>
+              </div>
+
+              <div class="plan-group">
+                <h3 class="plan-group__title">Monthly deductions after service</h3>
+                <p class="plan-group__hint">These lower take-home pay in the outlook. They don't change taxable income.</p>
+                <div class="plan-grid">
+                  <div class="plan-field">
+                    <label for="sbpMonthly" class="form-label">Survivor Benefit Plan</label>
+                    <input id="sbpMonthly" type="number" name="deductions.sbpMonthly" min="0" step="0.01" inputmode="decimal" placeholder="0" class="form-control">
+                  </div>
+                  <div class="plan-field">
+                    <label for="tricareMonthly" class="form-label">TRICARE</label>
+                    <input id="tricareMonthly" type="number" name="deductions.tricareMonthly" min="0" step="0.01" inputmode="decimal" placeholder="0" class="form-control">
+                  </div>
+                  <div class="plan-field">
+                    <label for="memberEmploymentMonthly" class="form-label">From your civilian pay</label>
+                    <input id="memberEmploymentMonthly" type="number" name="deductions.memberEmploymentMonthly" min="0" step="0.01" inputmode="decimal" placeholder="0" class="form-control">
+                  </div>
+                  <div class="plan-field" data-show-if="married">
+                    <label for="spouseEmploymentMonthly" class="form-label">From spouse's pay</label>
+                    <input id="spouseEmploymentMonthly" type="number" name="deductions.spouseEmploymentMonthly" min="0" step="0.01" inputmode="decimal" placeholder="0" class="form-control">
+                  </div>
+                  <div class="plan-field">
+                    <label for="otherMonthly" class="form-label">Other</label>
+                    <input id="otherMonthly" type="number" name="deductions.otherMonthly" min="0" step="0.01" inputmode="decimal" placeholder="0" class="form-control">
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </form>
+
+          <!-- ======================================================
+               DATA & BACKUP
+               ====================================================== -->
+          <section data-skeleton="" aria-busy="true" id="panel-data" class="plan-panel" role="tabpanel" aria-labelledby="tab-data" tabindex="0" hidden="">
+            <header class="plan-panel__head">
+              <h2 class="section-title section-title--serif">Data &amp; Backup</h2>
+              <p class="section-description">Everything is stored in this browser only. Keep a backup somewhere safe.</p>
+            </header>
+
+            <div class="alert alert-warning p-4">
+              <p class="alert-title">Backups are private</p>
+              <p class="alert-message mt-2">
+                A backup can include personal, financial and medical details. Store it securely.
+              </p>
+            </div>
+
+            <div class="plan-group">
+              <h3 class="plan-group__title">Backup</h3>
+              <p class="plan-group__hint">
+                One file with your profile, timeline checklist, VA conditions, evidence and resources.
+              </p>
+              <div class="grid gap-6 md:grid-cols-2">
+                <div>
+                  <button id="export-backup" type="button" class="btn btn-primary">Download backup</button>
+                </div>
+                <div>
+                  <label class="form-label" for="choose-backup-file">Restore from a backup</label>
+                  <input id="import-backup-file" type="file" accept=".json,application/json" aria-label="Backup file to restore" hidden="">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <button id="choose-backup-file" type="button" class="btn btn-secondary">Choose file</button>
+                    <button id="import-backup" type="button" class="btn btn-secondary">Restore</button>
+                  </div>
+                  <p id="selected-backup-file" class="form-hint mt-2 wrap-break-word">No file selected</p>
+                  <p class="form-hint">Restoring replaces what is in this browser.</p>
+                </div>
+              </div>
+              <p id="backup-message" role="status" aria-live="polite" class="mt-4 text-p1 text-muted"></p>
+            </div>
+
+            <div class="plan-group">
+              <h3 class="plan-group__title">Profile only</h3>
+              <p class="plan-group__hint">Just the answers on this page, without the rest of your data.</p>
+              <div class="flex flex-wrap gap-3">
+                <button id="export-profile" type="button" class="btn btn-secondary">Export profile</button>
+                <button id="import-profile" type="button" class="btn btn-secondary">Import profile</button>
+                <input id="import-file" type="file" accept=".json,application/json" aria-label="Profile JSON file" hidden="">
+              </div>
+            </div>
+
+            <div class="plan-group">
+              <h3 class="plan-group__title">Start over</h3>
+              <p class="plan-group__hint">Puts every answer on this page back to its default. Other data is kept.</p>
+              <button id="reset-profile" type="button" class="btn btn-danger">Reset profile</button>
+            </div>
+
+            <p id="data-status" role="status" aria-live="polite" class="mt-4 text-p1 text-muted"></p>
+          </section>
+          </div>
+
+          <!-- Sticky required-fields bar. Pills are built from REQUIRED in the page script. -->
+          <nav class="plan-required" aria-label="Required fields">
+            <span class="plan-required__label">Required</span>
+            <ul class="plan-required__pills" id="plan-required-pills"></ul>
+            <span class="plan-required__meta">
+              <span id="plan-page-status">All changes saved</span>
+              <span id="plan-required-count" class="plan-required__count"></span>
+            </span>
+            <p id="plan-blocker" class="plan-required__blocker" hidden=""></p>
+          </nav>
+          <p id="plan-live" class="sr-only" aria-live="polite"></p>
+        </main>
+      </div>
+    </div>
+    
+    
+  
+
+</body></html>

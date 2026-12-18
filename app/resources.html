@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources | Retirement Planner</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <!-- Tailwind CSS -->
+    
+
+    <!-- CSS and JS links -->
+    <link rel="stylesheet" href="assets/css/app.css">
+    
+  <link rel="stylesheet" href="assets/css/resources.tailwind.css"><script src="assets/js/resources.bundle.js" defer=""></script></head>
+  <body id="resources-page" class="app-body antialiased">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="min-h-screen lg:grid lg:grid-cols-[clamp(240px,16.25vw,300px)_minmax(0,1fr)]">
+      <aside id="sidebar" class="workspace-sidebar fixed inset-y-0 left-0 z-50 flex w-full -translate-x-full flex-col
+             lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
+        <div class="workspace-sidebar-brand">
+          <a href="index.html" class="workspace-brand">
+            <img src="assets/img/logo-mark.png" alt="" class="workspace-brand-logo" width="44" height="44">
+            <span class="workspace-brand-name">Military Retirement</span>
+            <span class="workspace-brand-subtitle">Planner</span>
+          </a>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 overflow-y-auto px-4 py-8" aria-label="Main Navigation">
+          <p class="workspace-nav-heading">Workspace</p>
+          <div class="space-y-1">
+            <a href="index.html" class="workspace-nav-link">Home</a>
+            <a href="timeline.html" class="workspace-nav-link">Timeline</a>
+            <!-- Shown once a ceremony date is saved (utils/shell.js, Ceremony link). -->
+            <a href="ceremony.html" class="workspace-nav-link workspace-nav-link--ceremony" data-nav="ceremony" hidden=""><span class="ceremony-link__pole" aria-hidden="true"></span><span class="ceremony-link__label">Ceremony<span class="ceremony-link__star" aria-hidden="true">★</span></span></a>
+            <a href="claims.html" class="workspace-nav-link">VA claims</a>
+            <a href="money.html" class="workspace-nav-link">Money</a>
+          </div>
+          <p class="workspace-nav-heading">Reference</p>
+          <div class="space-y-1">
+            <a href="resources.html" class="workspace-nav-link" aria-current="page">Resources</a>
+            <a href="setup.html" class="workspace-nav-link">Plan Setup</a>
+            <a href="about.html" class="workspace-nav-link">About</a>
+          </div>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="workspace-sidebar-footer">
+          <p>Plan with confidence.</p>
+          <p class="mt-1 opacity-60">Military Retirement Planner</p>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="min-w-0">
+        <header class="workspace-header">
+          <div class="flex items-center gap-4">
+            <a href="index.html" class="workspace-header-brand">
+              <img src="assets/img/logo-mark.png" alt="" class="workspace-header-brand-logo" width="32" height="32">
+              <span class="workspace-header-brand-name">Military Retirement Planner</span>
+            </a>
+            <span class="workspace-header-label">Retirement planning workspace</span>
+          </div>
+        </header>
+
+        <main class="workspace-content workspace-main resources" id="main-content" tabindex="-1">
+
+          <!-- PAGE HEADING -->
+          <section class="page-intro">
+            <h1 class="page-title page-title--serif">Resources and references</h1>
+            <p class="page-intro-description">
+              Official retirement guidance, veteran services,
+              and your own collection of useful contacts and links.
+            </p>
+          </section>
+
+          <!-- FIND: one search, category chips, collection switch -->
+          <section data-skeleton="" aria-busy="true" id="search" class="app-card app-card--grouped resources-find" aria-label="Find resources">
+            <div class="resources-find__top">
+              <div class="resources-find__search">
+                <label for="resource-search" class="sr-only">Search resources</label>
+                <input id="resource-search" type="search" placeholder="Search names, places, topics…" class="form-control">
+              </div>
+              <div class="resources-find__actions">
+                <button id="add-resource" type="button" class="btn btn-primary">Add resource</button>
+                <details class="claims-menu" data-motion="off">
+                  <summary class="btn btn-secondary claims-menu__button">Share</summary>
+                  <div class="claims-menu__list claims-menu__list--end">
+                    <button id="export-resources" type="button" class="claims-menu__item">Export shareable resources</button>
+                    <button id="open-import" type="button" class="claims-menu__item">Import resources…</button>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <div class="resources-find__filters">
+              <!-- Same tab bar as Plan Setup and About. A filter over the two lists below, so "All" shows both. -->
+              <div class="plan-tabs resources-collection" id="resource-tabs" role="tablist" aria-label="Which resources">
+                <button type="button" class="plan-tab" role="tab" id="resource-tab-all" data-resource-tab="all" aria-controls="official-section personal-section" aria-selected="true">All</button>
+                <button type="button" class="plan-tab" role="tab" id="resource-tab-official" data-resource-tab="official" aria-controls="official-section" aria-selected="false" tabindex="-1">Official</button>
+                <button type="button" class="plan-tab" role="tab" id="resource-tab-personal" data-resource-tab="personal" aria-controls="personal-section" aria-selected="false" tabindex="-1">Personal</button>
+              </div>
+
+              <div id="resource-chips" class="resource-chips" role="group" aria-label="Category">
+                <button type="button" class="resource-chip" data-category="all" aria-pressed="true">All topics</button>
+                <button type="button" class="resource-chip" data-category="branch" aria-pressed="false">My branch</button>
+                <button type="button" class="resource-chip" data-category="retirement" aria-pressed="false">Retirement</button>
+                <button type="button" class="resource-chip" data-category="va" aria-pressed="false">VA and disability</button>
+                <button type="button" class="resource-chip" data-category="regulations" aria-pressed="false">Regulations</button>
+                <button type="button" class="resource-chip" data-category="vso" aria-pressed="false">Veteran services</button>
+                <button type="button" class="resource-chip" data-category="healthcare" aria-pressed="false">Healthcare</button>
+                <button type="button" class="resource-chip" data-category="transition" aria-pressed="false">Transition</button>
+                <button type="button" class="resource-chip" data-category="employment" aria-pressed="false">Employment</button>
+                <button type="button" class="resource-chip" data-category="other" aria-pressed="false">Other</button>
+              </div>
+            </div>
+
+            <p id="resource-message" role="status" aria-live="polite" class="resources-find__message"></p>
+          </section>
+
+          <!-- OFFICIAL RESOURCES -->
+          <section data-skeleton="" aria-busy="true" id="official-section" data-reveal="" class="app-card app-card--grouped" aria-labelledby="official-title">
+            <div class="app-card-header app-card-header-layout">
+              <div class="app-card-header-content">
+                <h2 id="official-title" class="section-title section-title--serif">Official</h2>
+                <p class="section-description">Government guidance and official references.</p>
+              </div>
+              <div class="app-card-header-actions">
+                <span id="official-count" class="metric-description">0 resources</span>
+              </div>
+            </div>
+            <div id="official-resource-list" class="app-card-list"></div>
+          </section>
+
+          <!-- PERSONAL RESOURCES -->
+          <section data-skeleton="" aria-busy="true" id="personal-section" data-reveal="" class="app-card app-card--grouped" aria-labelledby="personal-title">
+            <div class="app-card-header app-card-header-layout">
+              <div class="app-card-header-content">
+                <h2 id="personal-title" class="section-title section-title--serif">Personal</h2>
+                <p class="section-description">Offices, organizations, contacts and links you've saved.</p>
+              </div>
+              <div class="app-card-header-actions">
+                <span id="personal-count" class="metric-description">0 resources</span>
+              </div>
+            </div>
+            <div id="personal-resource-list" class="app-card-list"></div>
+          </section>
+
+          <!-- IMPORT DIALOG -->
+          <dialog id="import-dialog" class="app-dialog" aria-labelledby="import-dialog-title">
+            <form id="import-form">
+              <div class="app-dialog-header">
+                <h2 id="import-dialog-title" class="section-title section-title--serif">Import resources</h2>
+                <button id="close-import" type="button" class="btn-text close-dialog" aria-label="Close dialog">×</button>
+              </div>
+              <div class="app-dialog-body grid gap-4">
+                <p class="metric-description">Shared files hold only resources someone marked Shareable. No profile,
+                  claims or money figures are in them.</p>
+                <div class="claim-field">
+                  <label for="resource-import-file" class="form-label">Resource file (.json)</label>
+                  <input id="resource-import-file" type="file" accept=".json,application/json" class="form-control form-control--file" required="">
+                </div>
+                <div class="claim-field">
+                  <label for="resource-import-mode" class="form-label">How to import</label>
+                  <select id="resource-import-mode" class="form-control">
+                    <option value="merge">Add to my resources</option>
+                    <option value="replace">Replace my resources</option>
+                  </select>
+                  <p class="form-hint">Replace removes the resources you've saved now.</p>
+                </div>
+              </div>
+              <div class="app-dialog-footer">
+                <button id="cancel-import" type="button" class="btn btn-secondary">Cancel</button>
+                <button id="import-resources" type="submit" class="btn btn-primary">Import</button>
+              </div>
+            </form>
+          </dialog>
+
+          <!-- ADD / EDIT RESOURCE DIALOG -->
+          <dialog id="resource-dialog" class="app-dialog app-dialog--wide" aria-labelledby="resource-dialog-title">
+            <form id="resource-form">
+              <input type="hidden" id="resource-id">
+              <div class="app-dialog-header">
+                <div>
+                  <p class="section-index mb-2">Personal Reference</p>
+                  <h2 id="resource-dialog-title" class="section-title section-title--serif">Add Resource</h2>
+                </div>
+                <button id="close-resource" type="button" class="btn-text" aria-label="Close dialog">×</button>
+              </div>
+              <div class="app-dialog-body">
+                <div class="grid gap-5 md:grid-cols-2">
+                  <label for="resource-title" class="form-label">
+                    Title
+                    <span class="form-required" aria-hidden="true">(required)</span>
+                    <input id="resource-title" required="" maxlength="160" class="mt-2 form-control" placeholder="e.g., DAV Transition Service Office">
+                  </label>
+
+                  <label class="block">
+                    <span class="form-label">Category</span>
+                    <select id="resource-edit-category" class="form-control">
+                      <option value="branch">My branch</option>
+                      <option value="retirement">Retirement</option>
+                      <option value="va">VA &amp; Disability</option>
+                      <option value="regulations">Federal Regulations</option>
+                      <option value="vso">Veteran Services</option>
+                      <option value="healthcare">Healthcare</option>
+                      <option value="transition">Transition</option>
+                      <option value="employment">Employment</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </label>
+
+                  <label class="block">
+                    <span class="form-label">Organization</span>
+                    <input id="resource-organization" maxlength="160" class="form-control">
+                  </label>
+
+                  <label class="block md:col-span-2">
+                    <span class="form-label">Website / URL</span>
+                    <input id="resource-url" type="url" placeholder="https://example.gov" class="form-control">
+                  </label>
+
+                  <label class="block">
+                    <span class="form-label">Contact Name</span>
+                    <input id="resource-contact" maxlength="160" class="form-control">
+                  </label>
+
+                  <label class="block">
+                    <span class="form-label">Phone</span>
+                    <input id="resource-phone" type="tel" maxlength="80" class="form-control">
+                  </label>
+
+                  <label class="block md:col-span-2">
+                    <span class="form-label">Email</span>
+                    <input id="resource-email" type="email" maxlength="254" class="form-control">
+                  </label>
+
+                  <label class="block md:col-span-2">
+                    <span class="form-label">Address</span>
+                    <textarea id="resource-address" rows="3" maxlength="1000" class="form-control"></textarea>
+                  </label>
+
+                  <label class="block md:col-span-2">
+                    <span class="form-label">Notes</span>
+                    <textarea id="resource-notes" rows="4" maxlength="3000" class="form-control"></textarea>
+                  </label>
+                </div>
+
+                <label class="mt-6 flex items-start gap-3">
+                  <input id="resource-shareable" type="checkbox" class="form-checkbox mt-1">
+                  <span class="text-p1 leading-6 text-muted">
+                    <strong class="text-u-primary">Shareable</strong>
+                    — Include this resource, including its contact
+                    details and notes, when exporting a shared collection.
+                  </span>
+                </label>
+                <p id="resource-form-error" role="alert" class="form-error mt-4"></p>
+              </div>
+              <div class="app-dialog-footer">
+                <button id="cancel-resource" type="button" class="btn btn-secondary">Cancel</button>
+                <button id="save-resource" type="submit" class="btn btn-primary">Save Resource</button>
+              </div>
+            </form>
+          </dialog>
+        </main>
+      </div>
+    </div>
+    
+    
+  
+</body></html>

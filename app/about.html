@@ -1,0 +1,451 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About This App | Retirement Planner</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <!-- Tailwind CSS -->
+    
+
+    <!-- CSS and JS links -->
+    <link rel="stylesheet" href="assets/css/app.css">
+    
+  <link rel="stylesheet" href="assets/css/about.tailwind.css"><script src="assets/js/about.bundle.js" defer=""></script></head>
+
+  <body id="about" class="app-body antialiased">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="min-h-screen lg:grid lg:grid-cols-[clamp(240px,16.25vw,300px)_minmax(0,1fr)]">
+    <aside id="sidebar" class="workspace-sidebar fixed inset-y-0 left-0 z-50 flex w-full -translate-x-full flex-col
+           lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
+      <div class="workspace-sidebar-brand">
+        <a href="index.html" class="workspace-brand">
+          <img src="assets/img/logo-mark.png" alt="" class="workspace-brand-logo" width="44" height="44">
+          <span class="workspace-brand-name">Military Retirement</span>
+          <span class="workspace-brand-subtitle">Planner</span>
+        </a>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 overflow-y-auto px-4 py-8" aria-label="Main Navigation">
+        <p class="workspace-nav-heading">Workspace</p>
+        <div class="space-y-1">
+          <a href="index.html" class="workspace-nav-link">Home</a>
+          <a href="timeline.html" class="workspace-nav-link">Timeline</a>
+          <!-- Shown once a ceremony date is saved (utils/shell.js, Ceremony link). -->
+          <a href="ceremony.html" class="workspace-nav-link workspace-nav-link--ceremony" data-nav="ceremony" hidden=""><span class="ceremony-link__pole" aria-hidden="true"></span><span class="ceremony-link__label">Ceremony<span class="ceremony-link__star" aria-hidden="true">★</span></span></a>
+          <a href="claims.html" class="workspace-nav-link">VA claims</a>
+          <a href="money.html" class="workspace-nav-link">Money</a>
+        </div>
+        <p class="workspace-nav-heading">Reference</p>
+        <div class="space-y-1">
+          <a href="resources.html" class="workspace-nav-link">Resources</a>
+          <a href="setup.html" class="workspace-nav-link">Plan Setup</a>
+          <a href="about.html" class="workspace-nav-link" aria-current="page">About</a>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="workspace-sidebar-footer">
+        <p>Plan with confidence.</p>
+        <p class="mt-1 opacity-60">Military Retirement Planner</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="min-w-0">
+      <header class="workspace-header">
+        <div class="flex items-center gap-4">
+          <a href="index.html" class="workspace-header-brand">
+              <img src="assets/img/logo-mark.png" alt="" class="workspace-header-brand-logo" width="32" height="32">
+              <span class="workspace-header-brand-name">Military Retirement Planner</span>
+            </a>
+          <span class="workspace-header-label">Retirement planning workspace</span>
+        </div>
+      </header>
+
+      <main class="workspace-content workspace-main" id="main-content" tabindex="-1">
+        <article class="doc">
+
+          <header class="doc__header">
+            <h1 class="page-title page-title--serif">Built by a Sailor, for the transition</h1>
+            <p class="doc__lede">
+              Military Retirement Planner <span data-app-version="">1.0</span>. A free, independent workspace for service
+              members heading toward Fleet Reserve, retirement or separation.
+            </p>
+          </header>
+
+          <!-- Sub navigation: same tab bar as Plan Setup. #privacy and #terms open those tabs. -->
+          <div class="plan-tabs doc__tabs" role="tablist" aria-label="About sections">
+            <button type="button" class="plan-tab" role="tab" id="about-tab-about" data-hash="about" aria-controls="about-panel-about" aria-selected="true">About</button>
+            <button type="button" class="plan-tab" role="tab" id="about-tab-privacy" data-hash="privacy" aria-controls="about-panel-privacy" aria-selected="false" tabindex="-1">Privacy Policy</button>
+            <button type="button" class="plan-tab" role="tab" id="about-tab-terms" data-hash="terms" aria-controls="about-panel-terms" aria-selected="false" tabindex="-1">Terms &amp; Conditions</button>
+          </div>
+
+          <div class="slide-panels">
+            <section data-skeleton="" aria-busy="true" id="about-panel-about" role="tabpanel" aria-labelledby="about-tab-about" tabindex="0">
+            <section class="doc__section" aria-labelledby="about-background">
+              <h2 id="about-background">Background</h2>
+
+              <h3>Excel origins</h3>
+              <p>
+                This app started as a multi-sheet Excel workbook I built to track everything about retiring from the Navy. It
+                followed Navy policy and the actual retirement process. It also tried to capture the tribal knowledge that usually
+                gets passed from one Sailor to the next and then lost. Over time it grew to cover retirement pay, VA claim details,
+                transition planning, and everything in between.
+              </p>
+
+              <h3>From workbook to web app</h3>
+              <p>
+                The workbook got hard to maintain and even harder to share. Every Sailor who needed it got a copy by email, and every
+                copy drifted out of date. As a software developer, I wanted something portable, easy to use, and ready for any Fleet
+                Reserve or retiring Sailor. That became this web app, built on standard HTML, CSS, and modern JavaScript.
+              </p>
+              <p>
+                Along the way I widened the scope from Sailors to every branch of the Armed Forces, including service-specific colors
+                so the app feels like yours. The timeline now shows the DoD-wide steps every service member takes, whether retiring
+                or separating, plus Navy-specific steps. Other branches' own steps will be added as I research them.
+              </p>
+
+              <h3>Built with AI assistance</h3>
+              <p>
+                Yes, AI was used to build this app. Most of the JavaScript (calculators, page logic, utilities) was written with AI,
+                then reviewed, tested, and integrated by me. I designed, built, and maintain the layout, styling, and HTML structure
+                myself.
+              </p>
+            </section>
+
+            <section class="doc__section" aria-labelledby="about-scope">
+              <h2 id="about-scope">Scope and accuracy</h2>
+
+              <h3>What's in this version</h3>
+              <p>
+                A transition timeline (DoD-wide for every branch, plus Navy-specific steps), VA disability claim tracking and
+                compensation estimates, retirement pay calculations from your own 36-month pay average, a financial outlook for life
+                after service, and a planner for your retirement ceremony. Theming is available for all branches.
+              </p>
+
+              <h3>How the main numbers are worked out</h3>
+              <ul class="doc__list">
+                <li>
+                  <strong>36-month pay average.</strong> Your basic pay for each of the 36 months before your ETS date, from your
+                  pay grade and your years of service in each month (counted from your ADSD). Months after the newest pay table use
+                  the scheduled raise for the next year (in 2027: 7% for E-1 to E-5, 6% for E-6 to O-3 and 5% for O-4 and up), then
+                  an assumed 3% a year. You can set your own raise for next year, or override the average, in Plan Setup.
+                </li>
+                <li>
+                  <strong>Retired pay.</strong> The 36-month average times 2.5% (High-3) or 2.0% (BRS) for each year of service.
+                  Service counts each full month as 1/12 of a year and drops leftover days (10 U.S.C. 1405), and the result is
+                  rounded down to the whole dollar, as DFAS pays it.
+                </li>
+                <li>
+                  <strong>VA compensation.</strong> Your combined rating, with the bilateral factor where it applies, and VA's rate
+                  table for your household: spouse, children under 18, children 18 to 23 in school, and up to two dependent parents.
+                  The app switches to a new year's rates on its effective date.
+                </li>
+              </ul>
+
+              <h3>Known limits</h3>
+              <ul class="doc__list">
+                <li>The 36-month average assumes your current pay grade for all 36 months. A promotion inside that window lowers
+                  the real average; use the override if that's you.</li>
+                <li>VA estimates leave out Special Monthly Compensation, TDIU, spouse Aid and Attendance and helpless-child rates.</li>
+                <li>Taxes are an estimate from federal brackets, the standard deduction and payroll taxes, not a full return.
+                  They use the current year's IRS tables, or the newest the app has until that year's are added.</li>
+                <li>State income tax is worked out only for the states without one (Alaska, Florida, Nevada, New Hampshire,
+                  South Dakota, Tennessee, Texas, Washington and Wyoming). For any other state, totals and take-home pay are
+                  shown without state tax, with a warning that they leave it out.</li>
+                <li>Separation pay isn't modelled. A separating member's projection shows VA compensation and civilian income
+                  only.</li>
+              </ul>
+
+              <h3>Where the numbers come from</h3>
+              <p>
+                Calculations use DFAS retired pay rules, VA compensation rate tables, and other DoD-wide and federal policies. Rates
+                and policies change every year, so treat every result as an estimate and confirm it with official sources before
+                making any career or financial decision. I will make every attempt to keep data, such as 38 CFR Part 4, as current
+                as possible.
+              </p>
+
+              <div class="doc__table-wrap">
+                <table class="doc__table">
+                  <caption>Data loaded in this version</caption>
+                  <thead>
+                    <tr><th scope="col">Data</th><th scope="col">Source</th><th scope="col">Year</th></tr>
+                  </thead>
+                  <tbody id="data-currency-rows">
+                    <tr><td colspan="3">Loading…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>Not an official product</h3>
+              <p>
+                This app is not affiliated with or endorsed by the Department of Defense, the Department of the Navy, or the
+                Department of Veterans Affairs. It's a personal project, built to help.
+              </p>
+            </section>
+
+            <section class="doc__section" aria-labelledby="about-changes">
+              <h2 id="about-changes">What changed in <span data-app-version="">1.0</span></h2>
+              <p>Version 1.0 is the first full release. Since the 0.9 previews:</p>
+              <ul class="doc__list">
+                <li><strong>Retirement ceremony planner.</strong> Once you save a ceremony date in Plan Setup, a Ceremony page
+                  appears under Timeline: ceremony details, the official party and ceremony roles, your retiree information sheet,
+                  and a task timeline counted back from the day. Old Glory lists a passer for each pay grade you held, from the one
+                  you started at to the one before your current grade.</li>
+                <li><strong>36-month pay average, calculated for you.</strong> It's worked out from your pay grade, ADSD and ETS
+                  date, including next year's raise. Plan Setup has overrides for the average and for next year's raise.</li>
+                <li><strong>VA rates by year.</strong> 2026 and 2027 rate tables ship with the app, and it uses whichever is in
+                  effect. Estimates now count children 18 to 23 in school and dependent parents (new fields in Plan Setup →
+                  Household).</li>
+                <li><strong>2027 pay, projected.</strong> Estimates of today's pay for 2027 use a projected basic pay table: the
+                  2026 table plus the raise in the President's 2027 pay plan, which takes effect January 1, 2027 unless Congress
+                  sets a different one: 7% for E-1 to E-5, 6% for E-6 to O-3 (warrant officers included) and 5% for O-4 and up.
+                  The FY2027 NDAA, not yet passed, would cap the raise at 6%. BAH uses the 2027 DTMO rates; BAS stays at 2026 rates until DFAS publishes 2027. If a year has no pay table, the app uses
+                  the newest one it has instead of stopping.</li>
+                <li><strong>Plan Setup</strong> replaces Settings, with tabs for service, household, income, transition and
+                  your data. Each field saves as you leave it, and the required-field marks clear once they're filled in.</li>
+                <li>A three-step first-run setup: service, dates, household.</li>
+                <li>Home leads with your projected monthly income, a countdown and your next steps. The projection no longer
+                  needs a VA condition first (VA shows as not estimated until you add one), and separating members get one
+                  too, without retired pay.</li>
+                <li>Money brings the financial outlook and retirement pay together, with tabs for retirement pay, taxes and a
+                  comparison to today's pay.</li>
+                <li>VA claims: conditions open in place, the condition editor is three short steps, a condition's status follows
+                  its evidence, and ratings line up in one column.</li>
+                <li>The timeline works for every branch and for separating members, with tabs for DoD-wide and branch steps.</li>
+                <li>Resources: one search, topic chips, tabs for all, official and personal resources, and a Share menu for import
+                  and export.</li>
+                <li>Smoother navigation: soft page transitions, and loading placeholders that show each section's shape.</li>
+                <li>A new logo and icon, and an accessibility pass across every page: labels, keyboard use, focus and screen
+                  reader announcements.</li>
+                <li>VA claims, Readiness: select a condition to see every step, what's done and what's left.</li>
+                <li>Backups now include the ceremony plan. Backups from earlier versions still restore.</li>
+                <li><strong>Tidier code.</strong> The app's scripts went from 49 files to 26, with the same features:
+                  shared helpers and every validation check in one file, page-wide behaviour (theme, motion, page transitions,
+                  loading placeholders, announcements) in another, interface pieces (dialogs, tabs, the combobox, navigation)
+                  in a third, one script per page, and one milestone list with a section per branch.</li>
+              </ul>
+            </section>
+
+            <section class="doc__section" aria-labelledby="about-feedback">
+              <h2 id="about-feedback">Feedback</h2>
+
+              <h3>Found a problem?</h3>
+              <p>
+                If a number looks wrong, or a policy has changed, contact me through
+                <a href="https://github.com/jmbaski/military-retirement-planner/issues" target="_blank" rel="noopener noreferrer" class="btn-text btn-text--inline">GitHub Issues</a> and I will push updates. Corrections from people
+                going through the process are how this stays accurate and relevant.
+              </p>
+
+              <h3>What's next</h3>
+              <p>
+                Branch-specific steps for the Army, Air Force, Marine Corps, Space Force, and Coast Guard, plus Navy Reserve. The
+                36-month pay average is now calculated for you; next, I'd like it to handle a promotion within your last 36 months,
+                so you won't need the override for that. Ceremony traditions for the other branches will follow the Navy and Coast
+                Guard ones.
+              </p>
+
+              <h3>Support</h3>
+              <p>
+                I built this on my own time because I wish it had existed when I started my own retirement process. It will stay free
+                for every service member who needs it.
+              </p>
+              <p>
+                If you'd like to chip in, every contribution goes back into the app: hosting, keeping rates and policies current, and
+                adding steps for every branch. Larger goals, like a dedicated website or a mobile version, depend on the support it
+                gets. Sharing it with a fellow service member helps just as much.
+              </p>
+            </section>
+            </section>
+
+            <section data-skeleton="" aria-busy="true" id="about-panel-privacy" role="tabpanel" aria-labelledby="about-tab-privacy" tabindex="0" hidden="">
+            <section class="doc__section" aria-labelledby="privacy-summary">
+              <h2 id="privacy-summary">Privacy Policy</h2>
+              <p>
+                The short version: Military Retirement Planner runs entirely on your own device. There are no accounts, no
+                servers, no analytics and no tracking. What you enter stays in your browser, and I never see it.
+              </p>
+              <p>This policy applies to version <span data-app-version="">1.0</span> of the app.</p>
+            </section>
+
+            <section class="doc__section" aria-labelledby="privacy-stored">
+              <h2 id="privacy-stored">What the app stores</h2>
+              <p>
+                Everything you enter is saved in your browser's local storage (localStorage), on this device only:
+              </p>
+              <ul class="doc__list">
+                <li>Your plan: branch, pay grade, service dates, household (including dependents for VA) and income details.</li>
+                <li>VA claims: the conditions you track, anticipated ratings and evidence notes.</li>
+                <li>Your timeline checklist progress.</li>
+                <li>Resources you add.</li>
+                <li>Your ceremony plan: venues, the official party and ceremony roles, your retiree information sheet (including
+                  family members, commands, awards and deployments), and which ceremony tasks you've finished.</li>
+                <li>Two small markers: that you've finished the first-run setup, and that you've seen the Ceremony link appear.</li>
+              </ul>
+              <p>
+                Plan Setup also remembers which tab you last had open in session storage, which your browser clears when you close
+                the tab. The app sets no cookies.
+              </p>
+
+              <h3>Other people's details</h3>
+              <p>
+                The ceremony planner has room for other people's names, phone numbers and arrival dates, and for your family
+                members' names and ages. Those stay on your device like everything else, but they're someone else's information:
+                enter only what you need, and remember they're included when you export a backup.
+              </p>
+            </section>
+
+            <section class="doc__section" aria-labelledby="privacy-not">
+              <h2 id="privacy-not">What the app doesn't do</h2>
+              <ul class="doc__list">
+                <li>It doesn't send your information anywhere. It's built to work offline, and the pay tables, VA rates, tax
+                  brackets, fonts and styles all ship with the app.</li>
+                <li>It doesn't save your plan to an online account or a cloud service.</li>
+                <li>It has no analytics, advertising or tracking of any kind.</li>
+                <li>It doesn't share or sell anything, because I never receive anything to share.</li>
+              </ul>
+            </section>
+
+            <section class="doc__section" aria-labelledby="about-data">
+              <h2 id="about-data">Sharing and your data</h2>
+
+              <h3>Pass it down the line</h3>
+              <p>
+                No account, no install, no sign-up. Pass a copy of the app to a shipmate and they can start planning right away. You
+                can export your profile, your resources, or all of the app's data and send it along with the app. That way the
+                regional resources one person relies on can be kept up and used by the next, and you can move your plan to another
+                device.
+              </p>
+
+              <h3>Your data stays with you</h3>
+              <p>
+                Everything you enter is stored only in this browser on this device. Nothing is sent to a server, and I can't see your
+                information. Clearing your browser data will erase your plan, so export a copy before you do.
+              </p>
+
+              <h3>Exported files</h3>
+              <p>
+                An export is a plain, unencrypted file saved wherever you choose. A full backup holds everything you entered, such
+                as service dates, income, VA conditions and your ceremony plan, so keep it as you would any personal document. If you email it or put it in a cloud drive, that service's
+                own privacy policy applies to it.
+              </p>
+            </section>
+
+            <section class="doc__section" aria-labelledby="privacy-links">
+              <h2 id="privacy-links">Links to other sites</h2>
+              <p>
+                The timeline and Resources link to official sites such as the VA, DFAS and TRICARE, and to any links you add
+                yourself, such as a resource or a speaker's biography on the ceremony page. Opening one takes you out of the app,
+                and that site's own privacy policy applies.
+              </p>
+            </section>
+
+            <section class="doc__section" aria-labelledby="privacy-delete">
+              <h2 id="privacy-delete">Deleting your data</h2>
+              <p>
+                Reset profile, in <a href="setup.html?tab=data" class="btn-text btn-text--inline">Plan Setup → Data &amp; Backup</a>,
+                erases your plan details. To remove everything, including VA claims, your checklist, resources and your ceremony
+                plan, clear this site's data in your browser's settings. A list you can edit in the app, such as a condition, a
+                resource or a family member on the ceremony page, can also be deleted one entry at a time. Each of
+                these is permanent: there's no copy anywhere else to restore from, so export first if you might want it back.
+              </p>
+            </section>
+
+            <section class="doc__section" aria-labelledby="privacy-changes">
+              <h2 id="privacy-changes">Changes and questions</h2>
+              <p>
+                If a new version changes how the app handles your data, this policy and the "What changed" notes on the About tab
+                will say so. Questions go through <a href="https://github.com/jmbaski/military-retirement-planner/issues" target="_blank" rel="noopener noreferrer" class="btn-text btn-text--inline">GitHub Issues</a>.
+              </p>
+            </section>
+            </section>
+
+            <section data-skeleton="" aria-busy="true" id="about-panel-terms" role="tabpanel" aria-labelledby="about-tab-terms" tabindex="0" hidden="">
+            <section class="doc__section" aria-labelledby="terms-use">
+              <h2 id="terms-use">Terms &amp; Conditions</h2>
+              <p>
+                By using Military Retirement Planner you agree to these terms. They apply to version
+                <span data-app-version="">1.0</span> of the app.
+              </p>
+
+              <h3>Free to use</h3>
+              <p>
+                The app is free for service members, their families and anyone helping them plan. There's no account, subscription or
+                fee, and you're welcome to pass a copy along.
+              </p>
+            </section>
+
+            <section class="doc__section" aria-labelledby="terms-estimates">
+              <h2 id="terms-estimates">Estimates, not advice</h2>
+              <p>
+                Every figure in the app is an estimate for planning. It isn't financial, tax or legal advice, and it isn't an official
+                determination of retired pay, VA compensation or any other benefit. Pay tables, rates and policies change, and your
+                own situation may include details the app doesn't model. Confirm anything you rely on with DFAS, the VA, the IRS, your
+                command or a qualified counselor before you make a career or financial decision.
+              </p>
+              <p>
+                The app is not affiliated with or endorsed by the Department of Defense, any military service, or the Department of
+                Veterans Affairs.
+              </p>
+            </section>
+
+            <section class="doc__section" aria-labelledby="terms-as-is">
+              <h2 id="terms-as-is">Provided as is</h2>
+              <p>
+                The app is provided "as is", without warranties of any kind. I work to keep its data current and its math correct, but
+                I can't promise it's free of errors or up to date. To the extent the law allows, I'm not liable for any loss or
+                decision that comes from using it.
+              </p>
+            </section>
+
+            <section class="doc__section" aria-labelledby="terms-data">
+              <h2 id="terms-data">Your data is in your hands</h2>
+              <p>
+                Your plan lives only in your browser, as the Privacy Policy explains. Keeping it safe is up to you: export a backup
+                now and then, because clearing browser data, switching browsers or replacing your device can erase it, and I have no
+                way to recover it.
+              </p>
+            </section>
+
+            <section class="doc__section" aria-labelledby="terms-others">
+              <h2 id="terms-others">Information about other people</h2>
+              <p>
+                If you enter details about other people, such as family members, guests or the official party for your ceremony,
+                you're responsible for having a good reason to keep them and for handling them with care, including in any backup
+                you export or share. The ceremony timeline's task dates are common suggestions; your command's ceremony coordinator
+                sets the real requirements and deadlines.
+              </p>
+            </section>
+
+            <section class="doc__section" aria-labelledby="terms-donations">
+              <h2 id="terms-donations">Donations are optional</h2>
+              <p>
+                Contributions are welcome and entirely voluntary. They don't unlock features, buy support or priority for requests, or
+                change these terms. The app stays free whether or not you give.
+              </p>
+            </section>
+
+            <section class="doc__section" aria-labelledby="terms-changes">
+              <h2 id="terms-changes">Changes and questions</h2>
+              <p>
+                A new version of the app may update these terms; using that version means you accept them. Questions go through
+                <a href="https://github.com/jmbaski/military-retirement-planner/issues" target="_blank" rel="noopener noreferrer" class="btn-text btn-text--inline">GitHub Issues</a>.
+              </p>
+            </section>
+            </section>
+          </div>
+
+          <footer class="app-card-footer mt-12 text-p1 leading-6 text-muted">
+            Military Retirement Planner is an independent planning tool. Estimates are informational and are not official DoD,
+            DFAS or VA determinations.
+          </footer>
+        </article>
+      </main>
+      </div>
+    </div>
+    
+    
+  
+</body></html>

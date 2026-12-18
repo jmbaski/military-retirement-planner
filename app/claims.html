@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VA claims | Retirement Planner</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- Tailwind CSS -->
+  
+
+  <!-- CSS and JS links -->
+  <link rel="stylesheet" href="assets/css/app.css">
+  
+<link rel="stylesheet" href="assets/css/claims.tailwind.css"><script src="assets/js/claims.bundle.js" defer=""></script></head>
+<body id="claims-page" class="app-body page--claims antialiased">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="min-h-screen lg:grid lg:grid-cols-[clamp(240px,16.25vw,300px)_minmax(0,1fr)]">
+
+  <!-- Navigation side bar -->
+  <aside id="sidebar" class="workspace-sidebar fixed inset-y-0 left-0 z-50 flex w-full -translate-x-full flex-col
+                          lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
+
+    <!-- Brand -->
+    <div class="workspace-sidebar-brand">
+      <a href="index.html" class="workspace-brand">
+        <img src="assets/img/logo-mark.png" alt="" class="workspace-brand-logo" width="44" height="44">
+        <span class="workspace-brand-name">Military Retirement</span>
+        <span class="workspace-brand-subtitle">Planner</span>
+      </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 overflow-y-auto px-4 py-8" aria-label="Main Navigation">
+      <p class="workspace-nav-heading">Workspace</p>
+      <div class="space-y-1">
+        <a href="index.html" class="workspace-nav-link">Home</a>
+        <a href="timeline.html" class="workspace-nav-link">Timeline</a>
+        <!-- Shown once a ceremony date is saved (utils/shell.js, Ceremony link). -->
+        <a href="ceremony.html" class="workspace-nav-link workspace-nav-link--ceremony" data-nav="ceremony" hidden=""><span class="ceremony-link__pole" aria-hidden="true"></span><span class="ceremony-link__label">Ceremony<span class="ceremony-link__star" aria-hidden="true">★</span></span></a>
+        <a href="claims.html" class="workspace-nav-link" aria-current="page">VA claims</a>
+        <a href="money.html" class="workspace-nav-link">Money</a>
+      </div>
+      <p class="workspace-nav-heading">Reference</p>
+      <div class="space-y-1">
+        <a href="resources.html" class="workspace-nav-link">Resources</a>
+        <a href="setup.html" class="workspace-nav-link">Plan Setup</a>
+        <a href="about.html" class="workspace-nav-link">About</a>
+      </div>
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="workspace-sidebar-footer">
+      <p>Plan with confidence.</p>
+      <p class="mt-1 opacity-60">Military Retirement Planner</p>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="min-w-0">
+    <header class="workspace-header">
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="workspace-header-brand">
+              <img src="assets/img/logo-mark.png" alt="" class="workspace-header-brand-logo" width="32" height="32">
+              <span class="workspace-header-brand-name">Military Retirement Planner</span>
+            </a>
+        <span class="workspace-header-label">Retirement planning workspace</span>
+      </div>
+    </header>
+
+    <main class="workspace-content workspace-main claims" id="main-content" tabindex="-1">
+
+      <section class="page-intro claims-intro" aria-labelledby="claims-title">
+        <h1 id="claims-title" class="page-title page-title--serif">VA disability claims</h1>
+        <p class="page-intro-description">
+          Track the conditions you plan to claim, the evidence behind each one, and how close each is to filing.
+        </p>
+      </section>
+
+      <!-- ============================================================
+           SUMMARY
+           ============================================================ -->
+      <section data-skeleton="" aria-busy="true" class="claims-figures" aria-label="Claims summary">
+        <div class="claims-figure">
+          <p class="metric-label">Combined rating</p>
+          <p id="combined-rating" class="metric-value metric-value--serif">Not set</p>
+          <p id="bilateral-summary" class="metric-description"></p>
+        </div>
+        <div class="claims-figure">
+          <p class="metric-label">Monthly VA</p>
+          <p id="claims-va-monthly" class="metric-value metric-value--serif">—</p>
+          <p id="claims-va-year" class="metric-description"></p>
+        </div>
+        <div class="claims-figure">
+          <p class="metric-label">Ready to file</p>
+          <p id="claims-ready" class="metric-value metric-value--serif">—</p>
+          <p class="metric-description">conditions</p>
+        </div>
+        <div id="warning-card" class="claims-figure">
+          <p class="metric-label">Need review</p>
+          <p id="warning-count" class="metric-value metric-value--serif">0</p>
+          <p class="metric-description">overlap or rating notes</p>
+        </div>
+      </section>
+
+      <!-- Sections: same tab bar as Plan Setup. claims.html#evidence or #readiness opens that tab. -->
+      <div class="plan-tabs claims-tabs" role="tablist" aria-label="VA claims sections">
+        <button type="button" class="plan-tab" role="tab" id="claims-tab-conditions" data-hash="conditions" aria-controls="conditions" aria-selected="true">Conditions</button>
+        <button type="button" class="plan-tab" role="tab" id="claims-tab-evidence" data-hash="evidence" aria-controls="evidence-inventory" aria-selected="false" tabindex="-1">Evidence</button>
+        <button type="button" class="plan-tab" role="tab" id="claims-tab-readiness" data-hash="readiness" aria-controls="claims-readiness" aria-selected="false" tabindex="-1">Readiness</button>
+      </div>
+
+      <div class="slide-panels claims-panels">
+      <!-- ============================================================
+           1. CONDITIONS
+           ============================================================ -->
+        <section data-skeleton="" aria-busy="true" id="conditions" class="claims-group__body" role="tabpanel" aria-labelledby="claims-tab-conditions" tabindex="0">
+          <h2 class="sr-only">Conditions</h2>
+          <p id="conditions-group-summary" class="claims-panel__meta">None yet</p>
+
+          <div class="claims-toolbar">
+            <button id="add-condition" type="button" class="btn btn-primary">Add condition</button>
+            <details class="claims-menu" data-motion="off">
+              <summary class="btn btn-secondary claims-menu__button" aria-label="More condition actions">More</summary>
+              <div class="claims-menu__list">
+                <button id="clear-conditions" type="button" class="claims-menu__item claims-menu__item--danger">Clear all conditions…</button>
+              </div>
+            </details>
+          </div>
+
+          <div id="condition-list" class="claims-list"></div>
+
+          <details class="money-disclosure claims-math">
+            <summary class="money-disclosure__summary">How the combined rating is worked out</summary>
+            <div class="money-disclosure__body">
+              <p>VA ratings aren't added together. Each rating applies to what's left of the "whole person" after the
+                higher ratings before it, and the result is rounded to the nearest 10.</p>
+              <p id="combined-raw" class="metric-description">Combined value: 0%</p>
+
+              <div id="bilateral-details" data-reveal="" class="claims-bilateral hidden">
+                <p class="metric-label">Bilateral adjustment</p>
+                <div class="detail-row">
+                  <span class="detail-label">Combined bilateral rating</span>
+                  <span id="bilateral-base" class="detail-value detail-value--mono">—</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Bilateral factor (10%)</span>
+                  <span id="bilateral-factor" class="detail-value detail-value--mono">—</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Adjusted value</span>
+                  <span id="bilateral-adjusted" class="detail-value detail-value--mono">—</span>
+                </div>
+              </div>
+
+              <p id="bilateral-review" data-reveal="" class="alert alert-warning alert-message hidden p-4">
+                One or more conditions need a bilateral eligibility review.
+              </p>
+              <p id="bilateral-exception" class="claims-reference-message"></p>
+              <div id="rating-breakdown" class="claims-breakdown"></div>
+              <p class="metric-description">
+                Preliminary estimate. The bilateral factor is applied under 38 CFR § 4.26 when paired extremities are
+                both rated; VA's official decision may differ.
+              </p>
+            </div>
+          </details>
+        </section>
+
+      <!-- ============================================================
+           2. EVIDENCE
+           ============================================================ -->
+        <section data-skeleton="" aria-busy="true" id="evidence-inventory" class="claims-group__body" role="tabpanel" aria-labelledby="claims-tab-evidence" tabindex="0" hidden="">
+          <h2 class="sr-only">Evidence</h2>
+          <p id="evidence-group-summary" class="claims-panel__meta">No records yet</p>
+
+          <div class="claims-toolbar">
+            <button id="add-evidence" type="button" class="btn btn-primary">Add evidence</button>
+            <details class="claims-menu" data-motion="off">
+              <summary class="btn btn-secondary claims-menu__button" aria-label="More evidence actions">More</summary>
+              <div class="claims-menu__list">
+                <button id="clear-evidence" type="button" class="claims-menu__item claims-menu__item--danger">Clear all evidence…</button>
+              </div>
+            </details>
+          </div>
+
+          <dl class="claims-counts">
+            <div><dt>Records</dt><dd id="evidence-total" class="tabular-nums" data-roll="">0</dd></div>
+            <div><dt>Needed</dt><dd id="evidence-needed" class="tabular-nums" data-roll="">0</dd></div>
+            <div><dt>Requested</dt><dd id="evidence-requested" class="tabular-nums" data-roll="">0</dd></div>
+            <div><dt>Obtained or reviewed</dt><dd id="evidence-obtained" class="tabular-nums" data-roll="">0</dd></div>
+          </dl>
+
+          <div id="evidence-list" class="claims-list"></div>
+        </section>
+
+      <!-- ============================================================
+           3. READINESS
+           ============================================================ -->
+        <section data-skeleton="" aria-busy="true" id="claims-readiness" class="claims-group__body" role="tabpanel" aria-labelledby="claims-tab-readiness" tabindex="0" hidden="">
+          <h2 class="sr-only">Readiness</h2>
+          <p id="readiness-group-summary" class="claims-panel__meta">Nothing to check yet</p>
+
+          <dl class="claims-counts">
+            <div><dt>Ready to file</dt><dd id="readiness-ready" class="tabular-nums" data-roll="">0</dd></div>
+            <div><dt>In progress</dt><dd id="readiness-progress" class="tabular-nums" data-roll="">0</dd></div>
+            <div><dt>Need review</dt><dd id="readiness-review" class="tabular-nums" data-roll="">0</dd></div>
+          </dl>
+
+          <div id="readiness-condition-list" class="claims-list"></div>
+
+          <h3 class="claims-subtitle">Review notes</h3>
+          <p class="metric-description claims-subtitle__lede">Possible duplicate evaluations and special rating rules.
+            These notes don't change your estimate.</p>
+          <div id="claim-review-list" class="claims-review"></div>
+        </section>
+      </div>
+
+      <footer class="app-card-footer mt-16 text-p1 leading-6 text-muted">
+        This is an independent planning tool, not a VA claim submission system. Ratings and eligibility must be
+        verified against VA regulations and VA's official decision.
+      </footer>
+
+      <!-- ============================================================
+           CONDITION EDITOR: three steps that slide
+           ============================================================ -->
+      <dialog id="condition-dialog" aria-labelledby="condition-dialog-title" class="app-dialog app-dialog--wide claim-editor">
+        <form id="condition-form" novalidate="">
+          <div class="app-dialog-header claim-editor__header">
+            <h2 id="condition-dialog-title" class="section-title section-title--serif">Add condition</h2>
+            <button id="close-condition" type="button" class="btn-text close-dialog" aria-label="Close dialog">×</button>
+          </div>
+
+          <ol class="claim-steps" aria-label="Condition steps">
+            <li><button type="button" class="claim-steps__button" data-step-target="0" aria-current="step"><span class="claim-steps__num">1</span>Condition</button></li>
+            <li><button type="button" class="claim-steps__button" data-step-target="1"><span class="claim-steps__num">2</span>Rating</button></li>
+            <li><button type="button" class="claim-steps__button" data-step-target="2"><span class="claim-steps__num">3</span>Evidence and status</button></li>
+          </ol>
+
+          <div class="app-dialog-body">
+            <input id="condition-id" type="hidden">
+
+            <div class="step-track">
+
+              <!-- ---------- Step 1: Condition ---------- -->
+              <fieldset class="step-card" data-step="0" data-position="current">
+                <legend class="sr-only">Condition</legend>
+
+                <div class="claim-field">
+                  <label for="diagnostic-code" class="form-label">Diagnostic code or condition <span class="form-required">(required)</span></label>
+                  <div class="relative">
+                    <input id="diagnostic-code" type="text" class="form-control" maxlength="12" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="diagnostic-results" aria-expanded="false" aria-haspopup="listbox" placeholder="Code or name, e.g. 5260 or knee">
+                    <div id="diagnostic-results" role="listbox" aria-label="Diagnostic code suggestions" class="search-results hidden"></div>
+                  </div>
+                  <div id="diagnostic-reference" data-reveal="" class="app-card app-card--inset hidden p-4">
+                    <p id="diagnostic-reference-name" class="card-title"></p>
+                    <a id="diagnostic-reference-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-text mt-2">View 38 CFR reference</a>
+                    <p id="diagnostic-reference-notes" class="form-hint mt-3"></p>
+                  </div>
+                </div>
+
+                <div class="claim-field">
+                  <label for="condition-name" class="form-label">Name</label>
+                  <input id="condition-name" type="text" class="form-control" maxlength="120" placeholder="Official 38 CFR Part 4 name">
+                </div>
+
+                <div class="claim-field-row">
+                  <div class="claim-field">
+                    <label for="service-connection-basis" class="form-label">Service-connection basis</label>
+                    <select id="service-connection-basis" class="form-control">
+                      <option value="">Not specified</option>
+                      <option value="direct">Direct</option>
+                      <option value="secondary">Secondary</option>
+                      <option value="aggravation">Aggravation</option>
+                      <option value="presumptive">Presumptive</option>
+                      <option value="other">Other / unsure</option>
+                    </select>
+                  </div>
+                  <div class="claim-field">
+                    <label for="anatomical-location" class="form-label">Location on the body</label>
+                    <select id="anatomical-location" class="form-control">
+                      <option value="">Not specified</option>
+                      <optgroup label="Upper extremity">
+                        <option value="shoulder">Shoulder</option>
+                        <option value="elbow">Elbow</option>
+                        <option value="wrist">Wrist</option>
+                        <option value="hand">Hand</option>
+                        <option value="fingers">Fingers</option>
+                      </optgroup>
+                      <optgroup label="Lower extremity">
+                        <option value="hip">Hip</option>
+                        <option value="knee">Knee</option>
+                        <option value="ankle">Ankle</option>
+                        <option value="foot">Foot</option>
+                        <option value="toes">Toes</option>
+                      </optgroup>
+                      <optgroup label="Other">
+                        <option value="spine">Spine</option>
+                        <option value="head">Head</option>
+                        <option value="ear">Ear</option>
+                        <option value="eye">Eye</option>
+                        <option value="other">Other</option>
+                      </optgroup>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="claim-field">
+                  <label for="condition-symptoms" class="form-label">Symptoms</label>
+                  <input id="condition-symptoms" type="text" class="form-control" aria-describedby="condition-symptoms-hint" placeholder="pain, limited flexion, instability">
+                  <p id="condition-symptoms-hint" class="form-hint">Separate with commas. Used to flag overlap between conditions.</p>
+                </div>
+              </fieldset>
+
+              <!-- ---------- Step 2: Rating ---------- -->
+              <fieldset class="step-card" data-step="1" data-position="after" inert="">
+                <legend class="sr-only">Rating</legend>
+
+                <div class="claim-field">
+                  <label for="anticipated-rating" class="form-label">Anticipated rating</label>
+                  <select id="anticipated-rating" class="form-control" aria-describedby="rating-guidance">
+                    <option value="">Not estimated</option>
+                    <option value="0">0%</option>
+                    <option value="10">10%</option>
+                    <option value="20">20%</option>
+                    <option value="30">30%</option>
+                    <option value="40">40%</option>
+                    <option value="50">50%</option>
+                    <option value="60">60%</option>
+                    <option value="70">70%</option>
+                    <option value="80">80%</option>
+                    <option value="90">90%</option>
+                    <option value="100">100%</option>
+                  </select>
+                  <p id="rating-guidance" class="form-hint">Pick a diagnostic code in step 1 to see its rating levels.</p>
+                </div>
+
+                <div id="rating-criteria-panel" data-reveal="" class="app-card app-card--inset hidden p-5">
+                  <div class="mb-3 flex items-center justify-between gap-3">
+                    <p class="metric-label">Rating criteria</p>
+                    <span id="rating-criteria-percentage" class="detail-value detail-value--mono"></span>
+                  </div>
+                  <p id="rating-criteria-description" class="text-p2 leading-6"></p>
+                  <p class="form-hint mt-3">Reference only. VA decides the rating from the regulations and your evidence.</p>
+                </div>
+
+                <div class="claim-field-row">
+                  <div class="claim-field">
+                    <label for="body-region" class="form-label">Paired limb or muscle</label>
+                    <select id="body-region" class="form-control">
+                      <option value="none">Not applicable</option>
+                      <option value="upper">Upper extremity</option>
+                      <option value="lower">Lower extremity</option>
+                      <option value="muscle">Paired skeletal muscles</option>
+                    </select>
+                  </div>
+                  <div class="claim-field">
+                    <label for="condition-side" class="form-label">Side</label>
+                    <select id="condition-side" class="form-control">
+                      <option value="none">Not applicable</option>
+                      <option value="left">Left</option>
+                      <option value="right">Right</option>
+                      <option value="both">Both</option>
+                    </select>
+                  </div>
+                </div>
+                <p id="bilateral-note" class="claim-bilateral-note" aria-live="polite">Not a bilateral candidate.</p>
+              </fieldset>
+
+              <!-- ---------- Step 3: Evidence and status ---------- -->
+              <fieldset class="step-card" data-step="2" data-position="after" inert="">
+                <legend class="sr-only">Evidence and status</legend>
+
+                <div class="claim-field">
+                  <label for="condition-status" class="form-label">Status</label>
+                  <select id="condition-status" class="form-control">
+                    <option value="planned">Planned</option>
+                    <option value="evidence">Gathering evidence</option>
+                    <option value="ready">Ready to file</option>
+                    <option value="filed">Filed</option>
+                    <option value="decision">Decision received</option>
+                  </select>
+                </div>
+
+                <p id="condition-evidence-linked" class="claim-linked"></p>
+
+                <section id="evidence-guidance" data-reveal="" class="app-card app-card--inset hidden p-5">
+                  <h3 class="card-title card-title--serif">Evidence that helps</h3>
+                  <p class="metric-label mt-4">Documents</p>
+                  <ul id="evidence-documents" class="claim-guidance-list"></ul>
+                  <p class="metric-label mt-4">What VA looks at</p>
+                  <ul id="evidence-evaluation" class="claim-guidance-list"></ul>
+                </section>
+
+                <div class="claim-field">
+                  <label for="condition-notes" class="form-label">Notes</label>
+                  <textarea id="condition-notes" rows="4" maxlength="2000" class="form-control resize-y" placeholder="Records to get, appointments, questions"></textarea>
+                </div>
+              </fieldset>
+            </div>
+
+            <p id="condition-error" role="alert" class="form-error"></p>
+          </div>
+
+          <div class="app-dialog-footer claim-editor__footer">
+            <button id="cancel-condition" type="button" class="btn btn-secondary claim-editor__cancel">Cancel</button>
+            <p id="condition-dirty-status" class="claim-editor__status" role="status"></p>
+            <button id="condition-back" type="button" class="btn btn-secondary" hidden="">Back</button>
+            <button id="condition-next" type="button" class="btn btn-primary">Next</button>
+            <button type="submit" id="enter-condition" class="btn btn-primary" hidden="">Add condition</button>
+          </div>
+        </form>
+      </dialog>
+
+      <!-- ============================================================
+           EVIDENCE EDITOR
+           ============================================================ -->
+      <dialog id="evidence-dialog" aria-labelledby="evidence-dialog-title" class="app-dialog app-dialog--wide">
+        <form id="evidence-form">
+          <div class="app-dialog-header">
+            <h2 id="evidence-dialog-title" class="section-title section-title--serif">Add evidence</h2>
+            <button id="close-evidence" type="button" class="btn-text close-dialog" aria-label="Close dialog">×</button>
+          </div>
+
+          <div class="app-dialog-body grid grid-cols-1 gap-4">
+            <div class="claim-field">
+              <label for="evidence-title" class="form-label">Document title <span class="form-required">(required)</span></label>
+              <input id="evidence-title" class="form-control" required="" maxlength="160" placeholder="Orthopedic exam">
+            </div>
+
+            <div class="claim-field-row">
+              <div class="claim-field">
+                <label for="evidence-type" class="form-label">Type</label>
+                <select id="evidence-type" class="form-control">
+                  <option value="service-treatment-record">Service treatment record</option>
+                  <option value="va-medical-record">VA medical record</option>
+                  <option value="private-medical-record">Private medical record</option>
+                  <option value="dbq">Disability Benefits Questionnaire</option>
+                  <option value="medical-opinion">Medical opinion</option>
+                  <option value="personal-statement">Personal statement</option>
+                  <option value="buddy-statement">Buddy statement</option>
+                  <option value="service-record">Service record</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="claim-field">
+                <label for="evidence-record-status" class="form-label">Status</label>
+                <select id="evidence-record-status" class="form-control">
+                  <option value="needed">Needed</option>
+                  <option value="requested">Requested</option>
+                  <option value="obtained">Obtained</option>
+                  <option value="reviewed">Reviewed</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="claim-field-row">
+              <div class="claim-field">
+                <label for="evidence-source" class="form-label">Source or provider</label>
+                <input id="evidence-source" class="form-control" placeholder="Naval hospital">
+              </div>
+              <div class="claim-field">
+                <label for="evidence-date" class="form-label">Document date</label>
+                <input id="evidence-date" type="date" class="form-control">
+              </div>
+            </div>
+
+            <fieldset class="claim-field">
+              <legend class="form-label">Linked conditions</legend>
+              <div id="evidence-claim-options" class="app-card app-card--inset max-h-44 space-y-2 overflow-y-auto p-3"></div>
+            </fieldset>
+
+            <div class="claim-field">
+              <label for="evidence-record-notes" class="form-label">Notes</label>
+              <textarea id="evidence-record-notes" class="form-control min-h-24" placeholder="Details or follow-up"></textarea>
+            </div>
+
+            <p id="evidence-error" data-reveal="" role="alert" class="form-error hidden"></p>
+          </div>
+
+          <div class="app-dialog-footer">
+            <button id="cancel-evidence" type="button" class="btn btn-secondary">Cancel</button>
+            <button id="save-evidence" type="submit" class="btn btn-primary">Add evidence</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+</div>
+
+
+
+</body></html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceremony | Retirement Planner</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <!-- Tailwind CSS -->
+    
+
+    <!-- CSS and JS links -->
+    <link rel="stylesheet" href="assets/css/app.css">
+    
+  <link rel="stylesheet" href="assets/css/ceremony.tailwind.css"><script src="assets/js/ceremony.bundle.js" defer=""></script></head>
+  <body id="ceremony-page" class="app-body antialiased">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="min-h-screen lg:grid lg:grid-cols-[clamp(240px,16.25vw,300px)_minmax(0,1fr)]">
+
+    <!-- Navigation side bar -->
+      <aside id="sidebar" class="workspace-sidebar fixed inset-y-0 left-0 z-50 flex w-full -translate-x-full flex-col
+                          lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
+
+        <!-- Brand -->
+        <div class="workspace-sidebar-brand">
+          <a href="index.html" class="workspace-brand">
+            <img src="assets/img/logo-mark.png" alt="" class="workspace-brand-logo" width="44" height="44">
+            <span class="workspace-brand-name">Military Retirement</span>
+            <span class="workspace-brand-subtitle">Planner</span>
+          </a>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 overflow-y-auto px-4 py-8" aria-label="Main Navigation">
+          <p class="workspace-nav-heading">Workspace</p>
+          <div class="space-y-1">
+            <a href="index.html" class="workspace-nav-link">Home</a>
+            <a href="timeline.html" class="workspace-nav-link">Timeline</a>
+            <!-- Shown once a ceremony date is saved (utils/shell.js, Ceremony link). -->
+            <a href="ceremony.html" class="workspace-nav-link workspace-nav-link--ceremony" data-nav="ceremony" aria-current="page" hidden=""><span class="ceremony-link__pole" aria-hidden="true"></span><span class="ceremony-link__label">Ceremony<span class="ceremony-link__star" aria-hidden="true">★</span></span></a>
+            <a href="claims.html" class="workspace-nav-link">VA claims</a>
+            <a href="money.html" class="workspace-nav-link">Money</a>
+          </div>
+          <p class="workspace-nav-heading">Reference</p>
+          <div class="space-y-1">
+            <a href="resources.html" class="workspace-nav-link">Resources</a>
+            <a href="setup.html" class="workspace-nav-link">Plan Setup</a>
+            <a href="about.html" class="workspace-nav-link">About</a>
+          </div>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="workspace-sidebar-footer">
+          <p>Plan with confidence.</p>
+          <p class="mt-1 opacity-60">Military Retirement Planner</p>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="min-w-0">
+        <header class="workspace-header">
+          <div class="flex items-center gap-4">
+            <a href="index.html" class="workspace-header-brand">
+              <img src="assets/img/logo-mark.png" alt="" class="workspace-header-brand-logo" width="32" height="32">
+              <span class="workspace-header-brand-name">Military Retirement Planner</span>
+            </a>
+            <span class="workspace-header-label">Retirement planning workspace</span>
+          </div>
+        </header>
+
+        <main class="workspace-content workspace-main" id="main-content" tabindex="-1">
+
+    <!-- Page Heading -->
+          <section id="ceremony" class="page-intro">
+            <h1 class="page-title page-title--serif">Your retirement ceremony</h1>
+            <p class="page-intro-description">
+              The day, the official party, your retiree sheet and every task counted back from the ceremony.
+              It's all saved on this device as you go.
+            </p>
+          </section>
+
+          <!-- Same tab bar as Money, Plan Setup and About. A link to ceremony.html#timeline opens that tab. -->
+          <div class="plan-tabs ceremony-tabs" role="tablist" aria-label="Ceremony sections">
+            <button type="button" class="plan-tab" role="tab" id="ceremony-tab-details" aria-controls="ceremony-panel-details" aria-selected="true" data-hash="details">Details</button>
+            <button type="button" class="plan-tab" role="tab" id="ceremony-tab-party" aria-controls="ceremony-panel-party" aria-selected="false" tabindex="-1" data-hash="party">Official party</button>
+            <button type="button" class="plan-tab" role="tab" id="ceremony-tab-retiree" aria-controls="ceremony-panel-retiree" aria-selected="false" tabindex="-1" data-hash="retiree">Retiree information</button>
+            <button type="button" class="plan-tab" role="tab" id="ceremony-tab-timeline" aria-controls="ceremony-panel-timeline" aria-selected="false" tabindex="-1" data-hash="timeline">Timeline</button>
+          </div>
+
+          <div class="slide-panels">
+          <div id="ceremony-panel-details" class="ceremony-panel" role="tabpanel" aria-labelledby="ceremony-tab-details" tabindex="0">
+
+          <!-- Summary Metrics -->
+          <section data-skeleton="" aria-busy="true" id="ceremony-summary" class="app-card app-card--grouped app-card--summary" aria-labelledby="ceremony-summary-title">
+            <div class="app-card-header">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 id="ceremony-summary-title" class="section-title section-title--serif">At a glance</h2>
+                <a href="setup.html?tab=service&amp;field=ceremonyDate" class="btn-text shrink-0">Change date</a>
+              </div>
+              <p class="section-description">When and where, who's coming, and what to do next.</p>
+            </div>
+
+            <div class="app-card-row app-card-row--divided" style="--cols: 4">
+              <article class="app-card-metric p-6">
+                <p class="metric-label">Ceremony</p>
+                <p id="ceremony-when" class="metric-value metric-value--serif mt-4">—</p>
+                <p id="ceremony-countdown" class="metric-description mt-2"></p>
+              </article>
+
+              <article class="app-card-metric p-6">
+                <p class="metric-label">Location</p>
+                <p id="ceremony-where" class="metric-value metric-value--serif metric-value--compact mt-4">—</p>
+                <p id="ceremony-where-detail" class="metric-description mt-2"></p>
+              </article>
+
+              <article class="app-card-metric p-6">
+                <p class="metric-label">RSVPs</p>
+                <p id="ceremony-rsvps" class="metric-value metric-value--serif mt-4">—</p>
+                <p id="ceremony-rsvps-detail" class="metric-description mt-2"></p>
+              </article>
+
+              <article class="app-card-metric p-6">
+                <p class="metric-label">Next task</p>
+                <p id="ceremony-next" class="metric-value metric-value--serif metric-value--compact mt-4">—</p>
+                <p id="ceremony-next-date" class="metric-description mt-2"></p>
+                <div id="ceremony-progress" class="progress-track mt-4" role="progressbar" aria-label="Ceremony tasks done" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div id="ceremony-progress-bar" class="progress-fill"></div>
+                </div>
+                <p id="ceremony-progress-text" class="metric-description mt-2"></p>
+              </article>
+            </div>
+          </section>
+
+          <!-- Ceremony Details -->
+          <section data-skeleton="" aria-busy="true" id="ceremony-details" class="mt-12 app-card app-card--grouped" aria-labelledby="ceremony-details-title">
+            <div class="app-card-header">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 id="ceremony-details-title" class="section-title section-title--serif">Ceremony details</h2>
+                <button type="button" class="btn btn-secondary shrink-0" data-edit="details" aria-label="Edit ceremony details">Edit</button>
+              </div>
+              <p class="section-description">Time, places, uniform, rehearsals and guests. If your spouse asks, it's all here.</p>
+            </div>
+            <div id="ceremony-details-cards"></div>
+          </section>
+          </div>
+
+          <div id="ceremony-panel-party" class="ceremony-panel" role="tabpanel" aria-labelledby="ceremony-tab-party" tabindex="0" hidden="">
+
+          <!-- Official Party -->
+          <section data-skeleton="" aria-busy="true" id="ceremony-party" class="mt-12 app-card app-card--grouped" aria-labelledby="ceremony-party-title">
+            <div class="app-card-header">
+              <h2 id="ceremony-party-title" class="section-title section-title--serif">Official party</h2>
+              <p class="section-description">Who presides, who runs the ceremony and who speaks, and where each one stands.</p>
+            </div>
+            <div id="ceremony-party-cards"></div>
+          </section>
+
+          <!-- Ceremony Roles (Navy and Coast Guard traditions) -->
+          <section data-skeleton="" aria-busy="true" id="ceremony-roles" class="mt-12 app-card app-card--grouped" aria-labelledby="ceremony-roles-title">
+            <div class="app-card-header">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 id="ceremony-roles-title" class="section-title section-title--serif">Ceremony roles</h2>
+                <button type="button" class="btn btn-secondary shrink-0" data-edit="roles" aria-label="Edit ceremony roles">Edit</button>
+              </div>
+              <p class="section-description">Old Glory, The Watch and the sideboys: who reads, who presents and who stands the side.</p>
+            </div>
+            <div id="ceremony-roles-cards"></div>
+          </section>
+          </div>
+
+          <div id="ceremony-panel-retiree" class="ceremony-panel" role="tabpanel" aria-labelledby="ceremony-tab-retiree" tabindex="0" hidden="">
+
+          <!-- Retiree Information -->
+          <section data-skeleton="" aria-busy="true" id="ceremony-retiree" class="mt-12 app-card app-card--grouped" aria-labelledby="ceremony-retiree-title">
+            <div class="app-card-header">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 id="ceremony-retiree-title" class="section-title section-title--serif">Retiree information</h2>
+                <button type="button" class="btn btn-secondary shrink-0" data-edit="retiree" aria-label="Edit retiree information">Edit</button>
+              </div>
+              <p class="section-description">
+                What your command needs for the program, the script and the paperwork. Your service dates come from Plan Setup.
+              </p>
+            </div>
+            <div id="ceremony-retiree-cards"></div>
+            <div id="ceremony-lists" class="ceremony-lists"></div>
+          </section>
+          </div>
+
+          <div id="ceremony-panel-timeline" class="ceremony-panel" role="tabpanel" aria-labelledby="ceremony-tab-timeline" tabindex="0" hidden="">
+
+          <!-- Ceremony Timeline -->
+          <section data-skeleton="" aria-busy="true" id="ceremony-tasks" class="mt-12 app-card app-card--grouped" aria-labelledby="ceremony-tasks-title">
+            <div class="app-card-header">
+              <h2 id="ceremony-tasks-title" class="section-title section-title--serif">Ceremony timeline</h2>
+              <p class="section-description">
+                The usual milestones, counted back from your ceremony date. Not every one applies to every ceremony;
+                mark them off as you go.
+              </p>
+            </div>
+            <div id="ceremony-task-list" class="app-card-list"></div>
+          </section>
+          </div>
+          </div>
+
+          <footer class="app-card-footer mt-20 text-p1 leading-6 text-muted">
+            Task dates are suggestions. Your command's ceremony coordinator sets the real deadlines.
+          </footer>
+
+          <!-- One dialog edits every card and list row (pages/ceremony.js). -->
+          <dialog id="ceremony-dialog" aria-labelledby="ceremony-dialog-title" class="app-dialog app-dialog--wide">
+            <form id="ceremony-form" novalidate="">
+              <div class="app-dialog-header">
+                <h2 id="ceremony-dialog-title" class="section-title section-title--serif">Edit</h2>
+                <button id="ceremony-close" type="button" class="btn-text close-dialog" aria-label="Close dialog">×</button>
+              </div>
+              <div class="app-dialog-body">
+                <p id="ceremony-dialog-error" class="form-hint form-hint--error ceremony-dialog-error" role="alert" hidden=""></p>
+                <div id="ceremony-dialog-body" class="ceremony-dialog-fields"></div>
+              </div>
+              <div class="app-dialog-footer">
+                <button id="ceremony-cancel" type="button" class="btn btn-secondary">Cancel</button>
+                <button id="ceremony-save" type="submit" class="btn btn-primary">Save changes</button>
+              </div>
+            </form>
+          </dialog>
+        </main>
+      </div>
+    </div>
+    
+    
+  
+</body></html>

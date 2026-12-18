@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline | Retirement Planner</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <!-- Tailwind CSS -->
+    
+
+    <!-- CSS and JS links -->
+    <link rel="stylesheet" href="assets/css/app.css">
+    
+  <link rel="stylesheet" href="assets/css/timeline.tailwind.css"><script src="assets/js/timeline.bundle.js" defer=""></script></head>
+  <body id="timeline-page" class="app-body antialiased">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="min-h-screen lg:grid lg:grid-cols-[clamp(240px,16.25vw,300px)_minmax(0,1fr)]">
+
+    <!-- Navigation side bar -->
+      <aside id="sidebar" class="workspace-sidebar fixed inset-y-0 left-0 z-50 flex w-full -translate-x-full flex-col
+                          lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
+
+        <!-- Brand -->
+        <div class="workspace-sidebar-brand">
+          <a href="index.html" class="workspace-brand">
+            <img src="assets/img/logo-mark.png" alt="" class="workspace-brand-logo" width="44" height="44">
+            <span class="workspace-brand-name">Military Retirement</span>
+            <span class="workspace-brand-subtitle">Planner</span>
+          </a>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 overflow-y-auto px-4 py-8" aria-label="Main Navigation">
+          <p class="workspace-nav-heading">Workspace</p>
+          <div class="space-y-1">
+            <a href="index.html" class="workspace-nav-link">Home</a>
+            <a href="timeline.html" class="workspace-nav-link" aria-current="page">Timeline</a>
+            <!-- Shown once a ceremony date is saved (utils/shell.js, Ceremony link). -->
+            <a href="ceremony.html" class="workspace-nav-link workspace-nav-link--ceremony" data-nav="ceremony" hidden=""><span class="ceremony-link__pole" aria-hidden="true"></span><span class="ceremony-link__label">Ceremony<span class="ceremony-link__star" aria-hidden="true">★</span></span></a>
+            <a href="claims.html" class="workspace-nav-link">VA claims</a>
+            <a href="money.html" class="workspace-nav-link">Money</a>
+          </div>
+          <p class="workspace-nav-heading">Reference</p>
+          <div class="space-y-1">
+            <a href="resources.html" class="workspace-nav-link">Resources</a>
+            <a href="setup.html" class="workspace-nav-link">Plan Setup</a>
+            <a href="about.html" class="workspace-nav-link">About</a>
+          </div>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="workspace-sidebar-footer">
+          <p>Plan with confidence.</p>
+          <p class="mt-1 opacity-60">Military Retirement Planner</p>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="min-w-0">
+        <header class="workspace-header">
+          <div class="flex items-center gap-4">
+            <a href="index.html" class="workspace-header-brand">
+              <img src="assets/img/logo-mark.png" alt="" class="workspace-header-brand-logo" width="32" height="32">
+              <span class="workspace-header-brand-name">Military Retirement Planner</span>
+            </a>
+            <span class="workspace-header-label">Retirement planning workspace</span>
+          </div>
+        </header>
+
+        <main class="workspace-content workspace-main" id="main-content" tabindex="-1">
+
+    <!-- Page Heading -->
+          <section id="timeline" class="page-intro">
+            <h1 class="page-title page-title--serif">Your transition timeline</h1>
+            <p class="page-intro-description">
+              The steps every service member takes on the way out, plus the ones your branch adds, in date order.
+            </p>
+          </section>
+
+
+          <!-- Summary Metrics -->
+          <section data-skeleton="" aria-busy="true" id="timeline-summary" class="app-card app-card--grouped app-card--summary" aria-label="Timeline summary">
+            <div class="app-card-header">
+              <h2 id="timeline-summary-title" class="section-title section-title--serif">At a glance</h2>
+              <p class="section-description">Time left, what comes next, and how much of the checklist is done.</p>
+            </div>
+
+            <div class="app-card-row app-card-row--divided" style="--cols: 3">
+              <article class="app-card-metric p-6">
+                <p class="metric-label">Days remaining</p>
+                <p id="timeline-countdown" class="metric-value metric-value--serif mt-4">—</p>
+              </article>
+
+              <article class="app-card-metric p-6">
+                <p class="metric-label">Next milestone</p>
+                <p id="timeline-next" class="metric-value metric-value--serif metric-value--compact mt-4">—</p>
+                <p id="timeline-next-date" class="metric-description mt-2">Not configured</p>
+              </article>
+
+              <article class="app-card-metric p-6">
+                <p class="metric-label">Checklist progress</p>
+                <p id="timeline-progress" class="metric-value metric-value--serif mt-4">0%</p>
+
+                <div id="timeline-progress-track" class="progress-track mt-4" role="progressbar" aria-label="Overall checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div id="timeline-progress-bar" class="progress-fill"></div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Milestones -->
+          <section data-skeleton="" aria-busy="true" id="milestones" class="mt-12 app-card app-card--grouped">
+            <div class="app-card-header">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="section-title section-title--serif">Milestones</h2>
+                <a href="setup.html?tab=service" class="btn-text shrink-0">Edit dates</a>
+              </div>
+              <p id="timeline-milestones-lede" class="section-description">Every date is counted back from your retirement or separation date.</p>
+            </div>
+
+            <!-- Same tab bar as Plan Setup and About -->
+            <div class="plan-tabs timeline-tabs" role="tablist" aria-label="Which milestones to show">
+              <button type="button" class="plan-tab" role="tab" id="timeline-tab-all" aria-controls="timeline-panel-all" aria-selected="true">All</button>
+              <button type="button" class="plan-tab" role="tab" id="timeline-tab-dod" aria-controls="timeline-panel-dod" aria-selected="false" tabindex="-1">DoD-wide</button>
+              <button type="button" class="plan-tab" role="tab" id="timeline-tab-branch" aria-controls="timeline-panel-branch" aria-selected="false" tabindex="-1">Branch-specific</button>
+            </div>
+
+            <div class="slide-panels timeline-panels">
+              <div id="timeline-panel-all" role="tabpanel" aria-labelledby="timeline-tab-all" tabindex="0">
+                <div id="timeline-milestones" class="app-card-list p-4 md:p-6">
+                  <p class="text-p2 text-muted">Add your retirement or separation date to build a timeline.</p>
+                </div>
+              </div>
+              <div id="timeline-panel-dod" role="tabpanel" aria-labelledby="timeline-tab-dod" tabindex="0" hidden="">
+                <div id="timeline-milestones-dod" class="app-card-list p-4 md:p-6"></div>
+              </div>
+              <div id="timeline-panel-branch" role="tabpanel" aria-labelledby="timeline-tab-branch" tabindex="0" hidden="">
+                <div id="timeline-milestones-branch" class="app-card-list p-4 md:p-6"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Checklist -->
+          <section data-skeleton="" aria-busy="true" id="checklist" class="mt-12 app-card app-card--grouped">
+            <div class="app-card-header">
+              <h2 class="section-title section-title--serif">Checklist</h2>
+              <p class="section-description">
+                Mark tasks complete as you prepare for your transition. Progress is saved automatically.
+              </p>
+            </div>
+            <div id="timeline-checklist" class="app-card-list"></div>
+          </section>
+
+          <footer class="app-card-footer mt-20 text-p1 leading-6 text-muted">
+            Dates are planning estimates unless otherwise indicated.
+            Verify eligibility, deadlines, and authorized absences
+            with your command and the applicable agencies.
+          </footer>
+        </main>
+      </div>
+    </div>
+    
+    
+  
+</body></html>
